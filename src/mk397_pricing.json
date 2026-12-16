@@ -1,0 +1,15 @@
+{
+  "_comment": "Price list for the MK 397 offer configurator. While published is false, no prices appear on the live site. The numbers below are SAMPLE values to show how the calculator works: replace them with the real price list, set sample to false and published to true.",
+  "published": false,
+  "sample": true,
+  "currency": "EUR",
+  "monthly": [
+    {"key": "wingman", "by": "employees", "values": {"e1": 300, "e2": 450, "e3": 700, "e4": 1100}},
+    {"key": "friendlyflare", "by": "domains", "values": {"d1": 250, "d2": 450, "d3": 800}},
+    {"key": "operations", "by": "systems", "values": {"s1": 400, "s2": 700, "s3": 1200}},
+    {"key": "manager", "by": "employees", "values": {"e1": 600, "e2": 900, "e3": 1500, "e4": 2400}, "if": {"field": "manager", "eq": "outsourced"}},
+    {"key": "training", "amount": 90, "if": {"extra": "training"}},
+    {"key": "pentest", "amount": 250, "if": {"extra": "pentest"}}
+  ],
+  "onboarding": {"by": "systems", "values": {"s1": 2500, "s2": 4500, "s3": 8000}}
+}

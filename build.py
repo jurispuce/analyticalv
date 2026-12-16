@@ -5,6 +5,8 @@ import re, json, pathlib, sys
 root = pathlib.Path(__file__).parent
 sys.path.insert(0, str(root/'src'))
 from pages import PAGES, ORDER, UI, PRIVACY
+from mk397 import MK, PATHS as MK_PATHS
+PRICING = json.loads((root/'src/mk397_pricing.json').read_text())
 
 SITE = 'https://analytica.lv'  # the domain the site will be served from; used for canonical links, sitemap and structured data
 LANGS = ['lv', 'en']
@@ -34,6 +36,7 @@ THANKS = {'lv': dict(path='/paldies/', title='Paldies | Analytica', h1='Paldies,
 def path(page, lang):
     if page == 'thanks': return THANKS[lang]['path']
     if page == 'privacy': return PRIVACY['path'][lang]
+    if page in MK_PATHS: return MK_PATHS[page][lang]
     return ('/' if lang == 'lv' else '/en/') if page == 'home' else PAGES[page]['path'][lang]
 
 def home_body(lang):
@@ -139,8 +142,174 @@ def privacy_body(lang):
 
 ''' + footer
 
-def body(page, lang): return home_body(lang) if page == 'home' else thanks_body(lang) if page == 'thanks' else privacy_body(lang) if page == 'privacy' else service_body(page, lang)
-def meta(page, lang): return HOME[lang] if page == 'home' else dict(THANKS[lang], desc='') if page == 'thanks' else PRIVACY[lang] if page == 'privacy' else PAGES[page][lang]
+MK_KIND = {'mk397': 'overview', 'mk397process': 'process', 'mk397offer': 'offer'}
+
+def chrome(lang, with_contact):
+    """Header and page end taken from the home page, with section links pointing back to it."""
+    h = home_body(lang)
+    header = h[:h.index('<main')]
+    header = re.sub(r'href="#top"', 'href="@@P:home@@"', header)
+    keep = 'services|expertise|experience|partners' + ('' if with_contact else '|contact')
+    header = re.sub(r'href="#(' + keep + ')"', r'href="@@P:home@@#\1"', header)
+    tail = h[h.index('  <section class="contact"'):] if with_contact else '</main>\n\n' + h[h.index('<footer'):]
+    return header, tail
+
+def mk_body(page, lang, preview=False):
+    kind = MK_KIND[page]; c = MK[lang][kind]; t = MK[lang]['tabs']; o = MK[lang]['offer']
+    header, tail = chrome(lang, with_contact=(kind != 'offer'))
+    tab = lambda k, label: f'<a href="@@P:{k}@@"' + (' aria-current="page"' if k == page else '') + f'>{label}</a>'
+    sub = f'''<nav class="subnav" aria-label="{t[0]}">
+  <div class="wrap"><span class="label">{t[0]}</span>{tab('mk397', t[1])}{tab('mk397process', t[2])}{tab('mk397offer', t[3])}</div>
+</nav>
+'''
+    li = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)
+    if kind == 'overview':
+        faq = PAGES['mk397'][lang]['faq']; ui = UI[lang]
+        main = f'''  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">{c['eyebrow']}</p>
+      <h1>{c['h1']}</h1>
+      <p class="lead">{c['lead']}</p>
+      <div class="cta"><a class="btn btn-primary" href="@@P:mk397offer@@">{c['cta1']}</a><a class="btn btn-quiet" href="@@P:mk397process@@">{c['cta2']}</a></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>{c['parts_h2']}</h2><p>{c['parts_p']}</p></div>
+      <div class="parts">
+''' + '\n'.join(f'        <article class="part"><div><h3>{n}</h3><p class="by">{by}</p></div><p>{d}</p></article>' for n, by, d in c['parts']) + f'''
+      </div>
+    </div>
+  </section>
+  <section class="section raised">
+    <div class="wrap">
+      <div class="section-head"><h2>{c['req_h2']}</h2></div>
+      <div class="table-wrap"><table class="req">
+        <thead><tr>{''.join(f'<th>{x}</th>' for x in c['req_head'])}</tr></thead>
+        <tbody>
+''' + '\n'.join(f'          <tr><td>{a}</td><td>{b}</td><td>{w}</td></tr>' for a, b, w in c['req']) + f'''
+        </tbody>
+      </table></div>
+      <p class="note-box">{c['indep']}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <p class="proof">{c['proof']}</p>
+      <div class="cta"><a class="btn btn-primary" href="@@P:mk397offer@@">{c['cta1']}</a><a class="btn btn-quiet" href="@@P:mk397process@@">{c['cta2']}</a></div>
+      <div class="section-head"><h2>{ui['faq']}</h2></div>
+      <div class="faq">
+''' + '\n'.join(f'        <div><h3>{q}</h3><p>{a}</p></div>' for q, a in faq) + '''
+      </div>
+    </div>
+  </section>
+'''
+    elif kind == 'process':
+        main = f'''  <section class="page-hero">
+    <div class="wrap">
+      <h1>{c['h1']}</h1>
+      <p class="lead">{c['lead']}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>{c['onboard_h2']}</h2></div>
+      <ol class="steps numbered">
+''' + '\n'.join(f'        <li><h3>{a}</h3><p>{b}</p></li>' for a, b in c['onboard']) + f'''
+      </ol>
+    </div>
+  </section>
+  <section class="section raised">
+    <div class="wrap">
+      <div class="section-head"><h2>{c['cycle_h2']}</h2></div>
+      <div class="cycle">
+''' + '\n'.join(f'        <div><h3>{a}</h3><ul class="plain">{li(xs)}</ul></div>' for a, xs in c['cycle']) + f'''
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>{c['roles_h2']}</h2></div>
+      <div class="table-wrap"><table class="req roles">
+        <thead><tr>{''.join(f'<th>{x}</th>' for x in c['roles_head'])}</tr></thead>
+        <tbody>
+''' + '\n'.join('          <tr>' + ''.join(f'<td>{x}</td>' for x in r) + '</tr>' for r in c['roles']) + f'''
+        </tbody>
+      </table></div>
+      <div class="section-head"><h2>{c['auto_h2']}</h2></div>
+      <div class="two">
+''' + '\n'.join(f'        <div class="block"><h2>{a}</h2><ul class="plain">{li(xs)}</ul></div>' for a, xs in c['auto']) + f'''
+      </div>
+      <div class="cta"><a class="btn btn-primary" href="@@P:mk397offer@@">{c['next']}</a></div>
+    </div>
+  </section>
+'''
+    else:
+        f = c['f']; show_price = PRICING['published'] or preview
+        cfg = {'modules': c['modules'], 'price': c['price'], 'lang': lang,
+               'pricing': ({k: PRICING[k] for k in ('monthly', 'onboarding', 'currency', 'sample')} if show_price else None)}
+        def fs(key, legend, hint, opts):
+            o_ = ''.join(f'<label class="opt"><input type="radio" name="{key}" value="{v}"{" checked" if i == 0 else ""}><span>{l}</span></label>' for i, (v, l) in enumerate(opts))
+            return f'<fieldset><legend>{legend}</legend><div class="opts">{o_}</div>' + (f'<p class="hint">{hint}</p>' if hint else '') + '</fieldset>'
+        ex_legend, ex = c['extras']
+        extras = f'<fieldset><legend>{ex_legend}</legend><div class="opts">' + ''.join(f'<label class="opt"><input type="checkbox" name="extras" value="{v}"><span>{l}</span></label>' for v, l in ex) + '</div></fieldset>'
+        fallback = ''.join(f'<li><strong>{m["title"]}</strong></li>' for m in c['modules'] if m['key'] != 'support')
+        main = f'''  <section class="page-hero">
+    <div class="wrap">
+      <h1>{c['h1']}</h1>
+      <p class="lead">{c['lead']}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <form class="offer" name="mk397-offer" method="POST" action="@@P:thanks@@" data-netlify="true" netlify-honeypot="bot-field" data-preview-note="{f['preview']}" data-configurator>
+        <script type="application/json">{json.dumps(cfg, ensure_ascii=False)}</script>
+        <input type="hidden" name="form-name" value="mk397-offer">
+        <input type="hidden" name="language" value="{lang}">
+        <input type="hidden" name="package" value="">
+        <input type="hidden" name="estimate" value="">
+        <div class="cfg">
+          <div class="cfg-inputs">
+            {''.join(fs(*q) for q in c['q'])}
+            {extras}
+          </div>
+          <aside class="cfg-summary" aria-live="polite">
+            <h2>{c['sum_h2']}</h2>
+            <ul class="cfg-list">{fallback}</ul>
+            <div class="price"><p class="hint">{c['price']['none']}</p></div>
+          </aside>
+        </div>
+        <div class="offer-form">
+          <div class="section-head"><h2>{c['form_h2']}</h2><p>{c['form_p']}</p></div>
+          <p class="trap"><label>{f['trap']} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <label>{f['org']}<input type="text" name="organisation" autocomplete="organization" required></label>
+          <label>{f['name']}<input type="text" name="name" autocomplete="name" required></label>
+          <label>{f['email']}<input type="email" name="email" autocomplete="email" required></label>
+          <label>{f['phone']}<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>{f['msg']}<textarea name="message" rows="4"></textarea></label>
+          <button class="btn btn-primary" type="submit">{f['send']}</button>
+          <p class="hint">{f['note']} <a href="@@P:privacy@@">{f['privacy']}</a></p>
+          <p class="form-status" role="status" hidden></p>
+        </div>
+      </form>
+    </div>
+  </section>
+'''
+    return header + sub + '<main id="top">\n' + main + tail
+
+def body(page, lang, preview=False):
+    if page == 'home': return home_body(lang)
+    if page == 'thanks': return thanks_body(lang)
+    if page == 'privacy': return privacy_body(lang)
+    if page in MK_KIND: return mk_body(page, lang, preview)
+    return service_body(page, lang)
+def meta(page, lang):
+    if page == 'home': return HOME[lang]
+    if page == 'thanks': return dict(THANKS[lang], desc='')
+    if page == 'privacy': return PRIVACY[lang]
+    if page == 'mk397': return dict(PAGES['mk397'][lang], title=MK[lang]['overview']['title'], desc=MK[lang]['overview']['desc'])
+    if page in MK_KIND: return MK[lang][MK_KIND[page]]
+    return PAGES[page][lang]
 strip = lambda s: re.sub(r'<[^>]+>', '', s)
 
 def jsonld(page, lang):
@@ -154,7 +323,7 @@ def jsonld(page, lang):
         org.update({"description": m['desc'], "inLanguage": lang, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [
             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": PAGES[k][lang]['name'], "url": SITE + path(k, lang)}} for k in ORDER]}})
         graph = [org]
-    elif page == 'privacy':
+    elif page in ('privacy', 'mk397process', 'mk397offer'):
         graph = [org]
     else:
         graph = [org,
@@ -175,7 +344,50 @@ MENU_JS = """<script>
 })();
 </script>
 """
-ALL = ['home'] + ORDER + ['privacy']
+CFG_JS = """<script>
+/* MK 397 offer configurator: composes the package from the answers and, when a price list is published, the monthly fee. */
+(function () {
+  document.querySelectorAll('form[data-configurator]').forEach(function (form) {
+    var cfg = JSON.parse(form.querySelector('script[type="application/json"]').textContent);
+    var list = form.querySelector('.cfg-list'), price = form.querySelector('.price');
+    function val(n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : null; }
+    function label(n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.nextElementSibling.textContent : ''; }
+    function ok(rule, v, extras) { if (!rule) return true; if (rule.extra) return extras.indexOf(rule.extra) >= 0; return v[rule.field] === rule.eq; }
+    function money(n) { return String(Math.round(n)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0') + '\\u00a0' + cfg.pricing.currency; }
+    function update() {
+      var v = {}; ['status', 'employees', 'systems', 'domains', 'manager'].forEach(function (k) { v[k] = val(k); });
+      var extras = [].map.call(form.querySelectorAll('input[name="extras"]:checked'), function (e) { return e.value; });
+      list.textContent = ''; var lines = [];
+      cfg.modules.forEach(function (m) {
+        if (!ok(m['if'], v, extras)) return;
+        var d = typeof m.detail === 'string' ? m.detail : (m.detail[v[m.by]] || '');
+        var li = document.createElement('li'), s = document.createElement('strong'), sp = document.createElement('span');
+        s.textContent = m.title; sp.textContent = d; li.appendChild(s); li.appendChild(sp); list.appendChild(li);
+        lines.push(m.title + (d ? ': ' + d : ''));
+      });
+      var est = '';
+      price.textContent = '';
+      if (cfg.pricing) {
+        var monthly = 0;
+        cfg.pricing.monthly.forEach(function (c) { if (ok(c['if'], v, extras)) monthly += c.by ? (c.values[v[c.by]] || 0) : c.amount; });
+        var onboarding = cfg.pricing.onboarding.values[v[cfg.pricing.onboarding.by]] || 0;
+        if (cfg.pricing.sample) { var b = document.createElement('span'); b.className = 'sample'; b.textContent = cfg.price.sample; price.appendChild(b); }
+        var a = document.createElement('p'); a.className = 'amount'; a.textContent = money(monthly); price.appendChild(a);
+        var h = document.createElement('p'); h.className = 'hint'; h.textContent = cfg.price.monthly + ' · ' + cfg.price.onboarding + ': ' + money(onboarding); price.appendChild(h);
+        est = money(monthly) + ' ' + cfg.price.monthly + '; ' + cfg.price.onboarding + ': ' + money(onboarding) + (cfg.pricing.sample ? ' [' + cfg.price.sample + ']' : '');
+      } else {
+        var n = document.createElement('p'); n.className = 'hint'; n.textContent = cfg.price.none; price.appendChild(n);
+      }
+      var answers = ['status', 'employees', 'systems', 'domains', 'manager'].map(function (k) { return label(k); }).join(' | ');
+      form.querySelector('input[name="package"]').value = answers + ' || ' + lines.join(' | ');
+      form.querySelector('input[name="estimate"]').value = est;
+    }
+    form.addEventListener('change', update); update();
+  });
+})();
+</script>
+"""
+ALL = ['home'] + ORDER + ['mk397process', 'mk397offer', 'privacy']
 LINK = re.compile(r'(href|action)="@@P:(\w+)@@(?:#(\w+))?"')
 
 # --- Netlify pages ---
@@ -214,7 +426,7 @@ for page in ALL + ['thanks']:
 {css}</style>
 </head>
 <body>
-{b}{MENU_JS}</body>
+{b}{MENU_JS}{CFG_JS if page == 'mk397offer' else ''}</body>
 </html>
 ''')
 
@@ -228,7 +440,7 @@ views = []
 for lang in LANGS:
     for page in ALL:
         view = f'{lang}-{page}'; other, label, aria = SWITCH[lang]
-        b = body(page, lang).replace('@@LANG@@', f'<a class="lang" href="#" data-go="{other}-{page}" aria-label="{aria}">{label}</a>')
+        b = body(page, lang, preview=True).replace('@@LANG@@', f'<a class="lang" href="#" data-go="{other}-{page}" aria-label="{aria}">{label}</a>')
         if view != 'lv-home':
             b = re.sub(r'id="([a-z]+)"', lambda x: f'id="{view}-{x.group(1)}"', b)
             b = re.sub(r'href="#([a-z]+)"', lambda x: f'href="#{view}-{x.group(1)}"', b)
@@ -244,7 +456,7 @@ for lang in LANGS:
 {fonts}
 <style>
 {css}</style>
-{''.join(views)}{MENU_JS}<script>
+{''.join(views)}{MENU_JS}{CFG_JS}<script>
 (function () {{
   function show(view, anchor) {{
     var found = false;
@@ -259,7 +471,7 @@ for lang in LANGS:
     e.preventDefault(); show(a.dataset.go, a.dataset.anchor);
   }});
   document.addEventListener('submit', function (e) {{
-    var f = e.target.closest('form.contact-form'); if (!f) return;
+    var f = e.target.closest('form[data-preview-note]'); if (!f) return;
     e.preventDefault(); var s = f.querySelector('.form-status'); s.textContent = f.dataset.previewNote; s.hidden = false;
   }});
   var saved = null; try {{ saved = localStorage.getItem('view'); }} catch (e) {{}}

@@ -6,6 +6,8 @@ Static website for SIA Analytica. Latvian is served at `/`, English at `/en/`. E
 
 - `src/body.lv.html`, `src/body.html`: home page content (Latvian, English)
 - `src/pages.py`: content of the four service pages in both languages
+- `src/mk397.py`: content of the MK 397 section (overview, process, offer configurator) and the regulation references it cites
+- `src/mk397_pricing.json`: price list for the offer configurator; no prices appear on the live site while `published` is false
 - `src/style.css`: all styling
 - `assets/`: logo files
 - `build.py`: builds every page, `sitemap.xml` and `robots.txt`
