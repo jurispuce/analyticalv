@@ -258,3 +258,18 @@ p { margin: 0; }
 .breakdown li { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: 6px; border-bottom: 1px solid var(--border); }
 .breakdown li:last-child { font-weight: 600; border-bottom: 0; }
 .breakdown li span:last-child { white-space: nowrap; }
+
+[hidden] { display: none !important; }
+.pt-scope { display: grid; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--border); background: var(--surface-raised); grid-template-columns: minmax(0, 1fr); }
+.pt-scope .sample { justify-self: start; font-family: var(--font-display); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--ink); padding: 2px 8px; }
+.pt-h { font-weight: 600; }
+.counts { display: grid; gap: var(--space-2); }
+.count { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-width: 0; }
+.count input[type="number"] { width: 88px; font: 400 16px/24px var(--font-text); color: var(--ink); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 6px 8px; font-variant-numeric: tabular-nums; }
+.count input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--graphite); margin-right: 68px; }
+.count.credits { font-weight: 600; padding-top: var(--space-2); border-top: 1px solid var(--border); }
+.pt-rec { font-family: var(--font-display); font-weight: 500; font-size: 20px; line-height: 26px; font-variant-numeric: tabular-nums; }
+.linklike { justify-self: start; background: none; border: 0; padding: 0; font: inherit; color: var(--red-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.method summary { cursor: pointer; font-weight: 600; }
+.method .req { min-width: 0; margin-top: var(--space-2); }
+.method[open] summary { margin-bottom: var(--space-2); }

@@ -245,13 +245,38 @@ def mk_body(page, lang, preview=False):
   </section>
 '''
     else:
-        f = c['f']; P = PRICING if PRICING['published'] else None
-        cfg = {'lines': c['lines'], 'selfdetail': c['selfdetail'], 'price': c['price'], 'lang': lang, 'unit': c['hours'][2], 'pricing': P}
+        f = c['f']; P = dict(PRICING) if PRICING['published'] else None
+        show_pt = bool(P) and (PRICING['pentest']['published'] or preview)
+        if P and not show_pt: P.pop('pentest')
+        if P and show_pt: P['pentest'] = dict(PRICING['pentest'], sample=not PRICING['pentest']['published'])
+        cfg = {'lines': c['lines'], 'selfdetail': c['selfdetail'], 'price': c['price'], 'pt': c['pentest'], 'lang': lang, 'unit': c['hours'][2], 'pricing': P}
         st = c['status']
         status = f'<fieldset><legend>{st[0]}</legend><div class="opts">' + ''.join(f'<label class="opt"><input type="radio" name="status" value="{v}"{" checked" if i == 0 else ""}><span>{l}</span></label>' for i, (v, l) in enumerate(st[2])) + f'</div><p class="hint">{st[1]}</p></fieldset>'
-        comp = f'<fieldset><legend>{c["comp"][0]}</legend><div class="checks">' + ''.join(f'<label class="check"><input type="checkbox" name="{n}" value="yes"{" checked" if on else ""}><span><strong>{l}</strong><span class="hint">{h}</span></span></label>' for n, l, h, on in c['comp'][1]) + '</div></fieldset>'
+        comp = f'<fieldset><legend>{c["comp"][0]}</legend><div class="checks">' + ''.join(f'<label class="check"><input type="checkbox" name="{n}" value="yes"{" checked" if on else ""}><span><strong>{l}</strong><span class="hint">{h.replace("{mh}", str(PRICING["manager_hours"]))}</span></span></label>' for n, l, h, on in c['comp'][1]) + '</div></fieldset>'
         hr = PRICING['hours']
         hours = f'<fieldset><legend>{c["hours"][0]}</legend><div class="slider"><input type="range" name="hours" min="{hr["min"]}" max="{hr["max"]}" step="1" value="{hr["default"]}" aria-label="{c["hours"][0]}"><output class="hours-out">{hr["default"]} {c["hours"][2]}</output></div><p class="hint">{c["hours"][1]}</p></fieldset>'
+        pt = c['pentest']; pentest = ''
+        if show_pt:
+            X = PRICING['pentest']; pct = int(X['retest_share'] * 100)
+            rows = ''.join((f'<label class="count"><span>{pt["items"][i["key"]]}</span><input type="number" name="pt_{i["key"]}" min="0" max="50" step="1" value="{i["default"]}" inputmode="numeric"></label>' if i['count'] else f'<label class="count"><span>{pt["items"][i["key"]]}</span><input type="checkbox" name="pt_{i["key"]}" value="yes"></label>') for i in X['items'])
+            mrows = ''.join(f'<tr><td>{pt["items"][i["key"]]}</td><td>{i["credits"]}' + (f' {pt["m_each"]}' if i['count'] else '') + '</td></tr>' for i in X['items'])
+            price_txt = (f'{X["credit_price"]:.2f}'.replace('.', ',' if lang == 'lv' else '.')) + ' EUR'
+            badge = '' if X['published'] else f'<span class="sample">{pt["sample"]}</span>'
+            pentest = f'''<fieldset><legend>{pt['legend']}</legend>
+              <div class="checks"><label class="check"><input type="checkbox" name="pentest" value="yes"><span><strong>{pt['enable']}</strong><span class="hint">{pt['enable_hint']}</span></span></label></div>
+              <div class="pt-scope" hidden>
+                {badge}
+                <p class="pt-h">{pt['scope']}</p>
+                <div class="counts">{rows}</div>
+                <p class="pt-rec"></p>
+                <label class="count credits"><span>{pt['credits']}</span><input type="number" name="pt_credits" min="0" max="2000" step="1" value="0" inputmode="numeric"></label>
+                <button type="button" class="linklike pt-reset">{pt['reset']}</button>
+                <details class="method"><summary>{pt['method']}</summary>
+                  <div class="table-wrap"><table class="req"><thead><tr><th>{pt['m_item']}</th><th>{pt['m_credits']}</th></tr></thead><tbody>{mrows}<tr><td>{pt['m_retest']}</td><td>+{pct}%</td></tr></tbody></table></div>
+                  <p class="hint">{pt['m_unit']}. {pt['m_price']}: {price_txt}.</p>
+                </details>
+              </div>
+            </fieldset>'''
         L = c['lines']
         fallback = ''.join(f'<li><strong>{L[k][0]}</strong></li>' for k in ('wingman', 'friendlyflare', 'hours', 'self', 'risk', 'audit'))
         main = f'''  <section class="page-hero">
@@ -273,6 +298,7 @@ def mk_body(page, lang, preview=False):
             {status}
             {comp}
             {hours}
+            {pentest}
           </div>
           <aside class="cfg-summary" aria-live="polite">
             <h2>{c['sum_h2']}</h2>
@@ -298,7 +324,7 @@ def mk_body(page, lang, preview=False):
 '''
     return header + sub + '<main id="top">\n' + main + tail
 
-def body(page, lang, preview=False):
+def body(page, lang, preview=False):  # preview=True also shows parts whose prices are not confirmed yet
     if page == 'home': return home_body(lang)
     if page == 'thanks': return thanks_body(lang)
     if page == 'privacy': return privacy_body(lang)
@@ -349,18 +375,36 @@ CFG_JS = """<script>
 /* MK 397 offer configurator: composes the package and the approximate cost from the choices. */
 (function () {
   document.querySelectorAll('form[data-configurator]').forEach(function (form) {
-    var cfg = JSON.parse(form.querySelector('script[type="application/json"]').textContent), P = cfg.pricing, L = cfg.lines;
+    var cfg = JSON.parse(form.querySelector('script[type="application/json"]').textContent), P = cfg.pricing, L = cfg.lines, PT = P && P.pentest;
     var list = form.querySelector('.cfg-list'), price = form.querySelector('.price'), range = form.querySelector('input[name="hours"]'), out = form.querySelector('.hours-out');
-    function on(n) { var el = form.querySelector('input[name="' + n + '"]'); return !!(el && el.checked); }
+    var scope = form.querySelector('.pt-scope'), credits = form.querySelector('input[name="pt_credits"]'), rec = form.querySelector('.pt-rec'), manual = false;
+    function q(n) { return form.querySelector('input[name="' + n + '"]'); }
+    function on(n) { var el = q(n); return !!(el && el.checked); }
     function money(n) {
       var s = (Math.round(n * 100) % 100 === 0) ? String(Math.round(n)) : n.toFixed(2);
       var parts = s.split('.'); parts[0] = parts[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0');
       return parts.join(cfg.lang === 'lv' ? ',' : '.') + '\\u00a0' + P.currency;
     }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; }
-    function update() {
+    function recommended() {
+      var sum = 0;
+      PT.items.forEach(function (i) { var f = q('pt_' + i.key); if (!f) return; sum += i.count ? Math.max(0, Math.floor(Number(f.value) || 0)) * i.credits : (f.checked ? i.credits : 0); });
+      return Math.ceil(sum * (1 + PT.retest_share));
+    }
+    function update(ev) {
+      var t = ev && ev.target;
+      if (t && t.name === 'manager' && t.checked && P && Number(range.value) < P.manager_hours) range.value = P.manager_hours;
+      if (t && t.name === 'pt_credits') manual = true;
       var st = form.querySelector('input[name="status"]:checked'), status = st ? st.value : 'unknown';
-      var w = on('wingman'), ff = on('friendlyflare'), au = on('audit'), tr = on('training'), mg = on('manager'), h = Number(range.value);
+      var w = on('wingman'), ff = on('friendlyflare'), au = on('audit'), tr = on('training'), mg = on('manager'), pt = !!PT && on('pentest'), h = Number(range.value);
+      var n = 0;
+      if (PT && scope) {
+        scope.hidden = !pt;
+        var r = recommended();
+        if (!manual) credits.value = r;
+        n = Math.max(0, Math.floor(Number(credits.value) || 0));
+        rec.textContent = cfg.pt.rec + ': ' + r + ' ' + cfg.pt.unit;
+      }
       var items = [];
       if (w) items.push(L.wingman);
       if (ff) items.push(L.friendlyflare);
@@ -370,6 +414,7 @@ CFG_JS = """<script>
       items.push([L.risk[0], w ? L.risk[1] : L.risk[2]]);
       if (au) items.push([L.audit[0], w ? L.audit[1] : L.audit[2]]);
       if (tr) items.push(L.training);
+      if (pt && n > 0) items.push([L.pentest[0], L.pentest[1].replace('{n}', n)]);
       list.textContent = '';
       items.forEach(function (it) { var li = document.createElement('li'); li.appendChild(el('strong', '', it[0])); li.appendChild(el('span', '', it[1])); list.appendChild(li); });
       out.textContent = h + ' ' + cfg.unit + (P ? ' · ' + money(h * P.hour_rate) : '');
@@ -377,26 +422,32 @@ CFG_JS = """<script>
       price.textContent = '';
       if (P) {
         var monthly = (w ? P.wingman_monthly : 0) + (ff ? P.friendlyflare_monthly : 0) + h * P.hour_rate;
-        var audit = au ? (w ? P.audit_yearly.with_wingman : P.audit_yearly.without_wingman) : 0, training = tr ? P.training_yearly : 0;
+        var audit = au ? (w ? P.audit_yearly.with_wingman : P.audit_yearly.without_wingman) : 0, training = tr ? P.training_yearly : 0, pentest = pt ? n * PT.credit_price : 0;
+        var yearly = monthly * 12 + audit + training + pentest, perMonth = yearly / 12;
+        var mo = ' / ' + cfg.price.per_month, yr = ' / ' + cfg.price.per_year;
         price.appendChild(el('span', 'sample', cfg.price.approx));
-        price.appendChild(el('p', 'amount', money(monthly) + ' ' + cfg.price.monthly));
+        price.appendChild(el('p', 'amount', money(Math.round(perMonth * 100) / 100) + ' ' + cfg.price.monthly));
         var br = document.createElement('ul'); br.className = 'breakdown';
         function row(a, b) { var li = document.createElement('li'); li.appendChild(el('span', '', a)); li.appendChild(el('span', '', b)); br.appendChild(li); }
-        if (w) row(L.wingman[0], money(P.wingman_monthly));
-        if (ff) row(L.friendlyflare[0], money(P.friendlyflare_monthly));
-        if (h > 0) row(L.hours[0] + ', ' + h + ' h', money(h * P.hour_rate));
-        if (au) row(cfg.price.audit + ', ' + cfg.price.per_year, money(audit));
-        if (tr) row(cfg.price.training + ', ' + cfg.price.per_year, money(training));
-        row(cfg.price.total, money(monthly * 12 + audit + training));
+        if (w) row(L.wingman[0], money(P.wingman_monthly) + mo);
+        if (ff) row(L.friendlyflare[0], money(P.friendlyflare_monthly) + mo);
+        if (h > 0) row(L.hours[0] + ', ' + h + ' h', money(h * P.hour_rate) + mo);
+        if (au) row(cfg.price.audit, money(audit) + yr);
+        if (tr) row(cfg.price.training, money(training) + yr);
+        if (pt && n > 0) row(cfg.price.pentest + ', ' + n, money(pentest) + yr);
+        row(cfg.price.total, money(yearly));
         price.appendChild(br);
-        price.appendChild(el('p', 'hint', cfg.price.vat));
-        est = money(monthly) + ' ' + cfg.price.monthly + (au ? '; ' + cfg.price.audit + ' ' + money(audit) + ' ' + cfg.price.per_year : '') + (tr ? '; ' + cfg.price.training + ' ' + money(training) + ' ' + cfg.price.per_year : '') + '; ' + cfg.price.total + ' ' + money(monthly * 12 + audit + training);
+        price.appendChild(el('p', 'hint', cfg.price.spread + ' ' + cfg.price.vat));
+        est = money(Math.round(perMonth * 100) / 100) + ' ' + cfg.price.monthly + '; ' + cfg.price.total + ' ' + money(yearly)
+          + ' (' + [w && 'Wingman', ff && 'FriendlyFlare', h + ' h', au && cfg.price.audit + ' ' + money(audit), tr && cfg.price.training + ' ' + money(training), pt && n > 0 && cfg.price.pentest + ' ' + n + ' = ' + money(pentest)].filter(Boolean).join(', ') + ')';
       } else {
         price.appendChild(el('p', 'hint', cfg.price.vat));
       }
       form.querySelector('input[name="package"]').value = (st ? st.nextElementSibling.textContent : '') + ' || ' + items.map(function (i) { return i[0] + ': ' + i[1]; }).join(' | ');
       form.querySelector('input[name="estimate"]').value = est;
     }
+    var reset = form.querySelector('.pt-reset');
+    if (reset) reset.addEventListener('click', function () { manual = false; update(); });
     form.addEventListener('change', update); form.addEventListener('input', update); update();
   });
 })();
@@ -455,7 +506,7 @@ views = []
 for lang in LANGS:
     for page in ALL:
         view = f'{lang}-{page}'; other, label, aria = SWITCH[lang]
-        b = body(page, lang).replace('@@LANG@@', f'<a class="lang" href="#" data-go="{other}-{page}" aria-label="{aria}">{label}</a>')
+        b = body(page, lang, preview=True).replace('@@LANG@@', f'<a class="lang" href="#" data-go="{other}-{page}" aria-label="{aria}">{label}</a>')
         if view != 'lv-home':
             b = re.sub(r'id="([a-z]+)"', lambda x: f'id="{view}-{x.group(1)}"', b)
             b = re.sub(r'href="#([a-z]+)"', lambda x: f'href="#{view}-{x.group(1)}"', b)

@@ -281,6 +281,21 @@ p { margin: 0; }
 .breakdown li { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: 6px; border-bottom: 1px solid var(--border); }
 .breakdown li:last-child { font-weight: 600; border-bottom: 0; }
 .breakdown li span:last-child { white-space: nowrap; }
+
+[hidden] { display: none !important; }
+.pt-scope { display: grid; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--border); background: var(--surface-raised); grid-template-columns: minmax(0, 1fr); }
+.pt-scope .sample { justify-self: start; font-family: var(--font-display); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--ink); padding: 2px 8px; }
+.pt-h { font-weight: 600; }
+.counts { display: grid; gap: var(--space-2); }
+.count { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-width: 0; }
+.count input[type="number"] { width: 88px; font: 400 16px/24px var(--font-text); color: var(--ink); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 6px 8px; font-variant-numeric: tabular-nums; }
+.count input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--graphite); margin-right: 68px; }
+.count.credits { font-weight: 600; padding-top: var(--space-2); border-top: 1px solid var(--border); }
+.pt-rec { font-family: var(--font-display); font-weight: 500; font-size: 20px; line-height: 26px; font-variant-numeric: tabular-nums; }
+.linklike { justify-self: start; background: none; border: 0; padding: 0; font: inherit; color: var(--red-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.method summary { cursor: pointer; font-weight: 600; }
+.method .req { min-width: 0; margin-top: var(--space-2); }
+.method[open] summary { margin-bottom: var(--space-2); }
 </style>
 </head>
 <body>
@@ -323,7 +338,7 @@ p { margin: 0; }
   <section class="section">
     <div class="wrap">
       <form class="offer" name="mk397-offer" method="POST" action="/en/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-preview-note="This is a preview: the form sends requests only on the live site." data-configurator>
-        <script type="application/json">{"lines": {"wingman": ["Wingman GRC platform", "Register of Regulation 397 requirements, risks, plans, tasks and evidence"], "friendlyflare": ["FriendlyFlare scanning", "Continuous discovery and scanning, findings checked by an analyst"], "hours": ["Analytica services", "{h} h per month"], "manager": ["Cybersecurity manager as a service", "Within the Analytica hours; we set the volume in the offer"], "self": ["Self-assessment report", " The draft is built automatically from Wingman data.", " We prepare it within the Analytica hours."], "risk": ["Risk reassessment", "An automated cycle in Wingman, supervised by us", "Reviewed within the Analytica hours, without automation"], "audit": ["Internal audit", "Once a year, with evidence from Wingman", "Once a year, evidence collected during the audit"], "training": ["Staff training", "An interactive online platform for all staff, with a record of who has completed it"]}, "selfdetail": {"critical": "Yearly, by 1 October", "essential": "Every three years; yearly if you have a Class A system", "important": "Every three years; yearly if you have a Class A system", "unknown": "We set the frequency once your status is established"}, "price": {"approx": "Approximate cost", "monthly": "per month", "training": "Staff training", "audit": "Internal audit", "per_year": "per year", "total": "Total per year", "vat": "Prices exclude VAT. We send an exact offer on request."}, "lang": "en", "unit": "h per month", "pricing": {"_comment": "Price list for the MK 397 offer configurator, in EUR excluding VAT. Shown on the live site while published is true.", "published": true, "currency": "EUR", "wingman_monthly": 600, "friendlyflare_monthly": 297.5, "hour_rate": 79.5, "hours": {"min": 0, "max": 80, "default": 4}, "audit_yearly": {"with_wingman": 1000, "without_wingman": 4800}, "training_yearly": 780}}</script>
+        <script type="application/json">{"lines": {"wingman": ["Wingman GRC platform", "Register of Regulation 397 requirements, risks, plans, tasks and evidence"], "friendlyflare": ["FriendlyFlare scanning", "Continuous discovery and scanning, findings checked by an analyst"], "hours": ["Analytica services", "{h} h per month"], "manager": ["Cybersecurity manager as a service", "Within the Analytica hours"], "pentest": ["Penetration test credits", "{n} credits per year"], "self": ["Self-assessment report", " The draft is built automatically from Wingman data.", " We prepare it within the Analytica hours."], "risk": ["Risk reassessment", "An automated cycle in Wingman, supervised by us", "Reviewed within the Analytica hours, without automation"], "audit": ["Internal audit", "Once a year, with evidence from Wingman", "Once a year, evidence collected during the audit"], "training": ["Staff training", "An interactive online platform for all staff, with a record of who has completed it"]}, "selfdetail": {"critical": "Yearly, by 1 October", "essential": "Every three years; yearly if you have a Class A system", "important": "Every three years; yearly if you have a Class A system", "unknown": "We set the frequency once your status is established"}, "price": {"approx": "Approximate cost", "monthly": "per month", "spread": "Yearly payments are spread over 12 months.", "per_month": "mo.", "pentest": "Penetration test credits", "training": "Staff training", "audit": "Internal audit", "per_year": "per year", "total": "Total per year", "vat": "Prices exclude VAT. We send an exact offer on request."}, "pt": {"legend": "Penetration tests", "enable": "Penetration test credits", "enable_hint": "You use the credits for penetration tests during the year. If a test turns out larger, more credits can be bought at the same price.", "scope": "What you have to test", "items": {"web": "Web applications and portals", "api": "APIs and integrations", "mobile": "Mobile apps", "external": "External network perimeter", "internal": "Internal network"}, "rec": "Recommended volume", "credits": "Credits per year", "unit": "credits", "reset": "Reset to recommended", "method": "How the number of credits is worked out", "m_item": "Item", "m_credits": "Credits", "m_each": "each", "m_retest": "Re-test after fixes", "m_unit": "1 credit is one specialist working hour", "m_price": "Price of one credit", "sample": "Sample method"}, "lang": "en", "unit": "h per month", "pricing": {"_comment": "Price list for the MK 397 offer configurator, in EUR excluding VAT. Shown on the live site while published is true.", "published": true, "currency": "EUR", "wingman_monthly": 600, "friendlyflare_monthly": 297.5, "hour_rate": 79.5, "hours": {"min": 0, "max": 80, "default": 4}, "audit_yearly": {"with_wingman": 1000, "without_wingman": 4800}, "training_yearly": 780, "manager_hours": 8}}</script>
         <input type="hidden" name="form-name" value="mk397-offer">
         <input type="hidden" name="language" value="en">
         <input type="hidden" name="package" value="">
@@ -331,8 +346,9 @@ p { margin: 0; }
         <div class="cfg">
           <div class="cfg-inputs">
             <fieldset><legend>Your status</legend><div class="opts"><label class="opt"><input type="radio" name="status" value="essential" checked><span>Essential service provider</span></label><label class="opt"><input type="radio" name="status" value="important"><span>Important service provider</span></label><label class="opt"><input type="radio" name="status" value="critical"><span>ICT critical infrastructure</span></label><label class="opt"><input type="radio" name="status" value="unknown"><span>Not sure yet</span></label></div><p class="hint">If you are not sure, choose "Not sure yet". We establish it in the first step.</p></fieldset>
-            <fieldset><legend>Parts of the package</legend><div class="checks"><label class="check"><input type="checkbox" name="wingman" value="yes" checked><span><strong>Wingman GRC platform</strong><span class="hint">Requirements register, risks, plans, tasks and evidence in one place</span></span></label><label class="check"><input type="checkbox" name="friendlyflare" value="yes" checked><span><strong>FriendlyFlare scanning</strong><span class="hint">Continuous discovery and scanning of the external attack surface</span></span></label><label class="check"><input type="checkbox" name="audit" value="yes" checked><span><strong>Internal audit once a year</strong><span class="hint">With Wingman the audit costs less, because the evidence is already in the platform</span></span></label><label class="check"><input type="checkbox" name="training" value="yes"><span><strong>Staff training</strong><span class="hint">An interactive online platform; the price does not depend on the number of employees</span></span></label><label class="check"><input type="checkbox" name="manager" value="yes"><span><strong>Cybersecurity manager as a service</strong><span class="hint">Included in the Analytica hours; we set the number of hours in the offer</span></span></label></div></fieldset>
+            <fieldset><legend>Parts of the package</legend><div class="checks"><label class="check"><input type="checkbox" name="wingman" value="yes" checked><span><strong>Wingman GRC platform</strong><span class="hint">Requirements register, risks, plans, tasks and evidence in one place</span></span></label><label class="check"><input type="checkbox" name="friendlyflare" value="yes" checked><span><strong>FriendlyFlare scanning</strong><span class="hint">Continuous discovery and scanning of the external attack surface</span></span></label><label class="check"><input type="checkbox" name="audit" value="yes" checked><span><strong>Internal audit once a year</strong><span class="hint">With Wingman the audit costs less, because the evidence is already in the platform</span></span></label><label class="check"><input type="checkbox" name="training" value="yes"><span><strong>Staff training</strong><span class="hint">An interactive online platform; the price does not depend on the number of employees</span></span></label><label class="check"><input type="checkbox" name="manager" value="yes"><span><strong>Cybersecurity manager as a service</strong><span class="hint">Included in the Analytica hours; this service needs at least 8 h per month</span></span></label></div></fieldset>
             <fieldset><legend>Analytica services</legend><div class="slider"><input type="range" name="hours" min="0" max="80" step="1" value="4" aria-label="Analytica services"><output class="hours-out">4 h per month</output></div><p class="hint">Specialist hours per month: self-assessment report, supervision of risk reassessment, advice and support. Four hours is usually enough to start.</p></fieldset>
+            
           </div>
           <aside class="cfg-summary" aria-live="polite">
             <h2>Your package</h2>
@@ -379,18 +395,36 @@ p { margin: 0; }
 /* MK 397 offer configurator: composes the package and the approximate cost from the choices. */
 (function () {
   document.querySelectorAll('form[data-configurator]').forEach(function (form) {
-    var cfg = JSON.parse(form.querySelector('script[type="application/json"]').textContent), P = cfg.pricing, L = cfg.lines;
+    var cfg = JSON.parse(form.querySelector('script[type="application/json"]').textContent), P = cfg.pricing, L = cfg.lines, PT = P && P.pentest;
     var list = form.querySelector('.cfg-list'), price = form.querySelector('.price'), range = form.querySelector('input[name="hours"]'), out = form.querySelector('.hours-out');
-    function on(n) { var el = form.querySelector('input[name="' + n + '"]'); return !!(el && el.checked); }
+    var scope = form.querySelector('.pt-scope'), credits = form.querySelector('input[name="pt_credits"]'), rec = form.querySelector('.pt-rec'), manual = false;
+    function q(n) { return form.querySelector('input[name="' + n + '"]'); }
+    function on(n) { var el = q(n); return !!(el && el.checked); }
     function money(n) {
       var s = (Math.round(n * 100) % 100 === 0) ? String(Math.round(n)) : n.toFixed(2);
       var parts = s.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
       return parts.join(cfg.lang === 'lv' ? ',' : '.') + '\u00a0' + P.currency;
     }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; }
-    function update() {
+    function recommended() {
+      var sum = 0;
+      PT.items.forEach(function (i) { var f = q('pt_' + i.key); if (!f) return; sum += i.count ? Math.max(0, Math.floor(Number(f.value) || 0)) * i.credits : (f.checked ? i.credits : 0); });
+      return Math.ceil(sum * (1 + PT.retest_share));
+    }
+    function update(ev) {
+      var t = ev && ev.target;
+      if (t && t.name === 'manager' && t.checked && P && Number(range.value) < P.manager_hours) range.value = P.manager_hours;
+      if (t && t.name === 'pt_credits') manual = true;
       var st = form.querySelector('input[name="status"]:checked'), status = st ? st.value : 'unknown';
-      var w = on('wingman'), ff = on('friendlyflare'), au = on('audit'), tr = on('training'), mg = on('manager'), h = Number(range.value);
+      var w = on('wingman'), ff = on('friendlyflare'), au = on('audit'), tr = on('training'), mg = on('manager'), pt = !!PT && on('pentest'), h = Number(range.value);
+      var n = 0;
+      if (PT && scope) {
+        scope.hidden = !pt;
+        var r = recommended();
+        if (!manual) credits.value = r;
+        n = Math.max(0, Math.floor(Number(credits.value) || 0));
+        rec.textContent = cfg.pt.rec + ': ' + r + ' ' + cfg.pt.unit;
+      }
       var items = [];
       if (w) items.push(L.wingman);
       if (ff) items.push(L.friendlyflare);
@@ -400,6 +434,7 @@ p { margin: 0; }
       items.push([L.risk[0], w ? L.risk[1] : L.risk[2]]);
       if (au) items.push([L.audit[0], w ? L.audit[1] : L.audit[2]]);
       if (tr) items.push(L.training);
+      if (pt && n > 0) items.push([L.pentest[0], L.pentest[1].replace('{n}', n)]);
       list.textContent = '';
       items.forEach(function (it) { var li = document.createElement('li'); li.appendChild(el('strong', '', it[0])); li.appendChild(el('span', '', it[1])); list.appendChild(li); });
       out.textContent = h + ' ' + cfg.unit + (P ? ' · ' + money(h * P.hour_rate) : '');
@@ -407,26 +442,32 @@ p { margin: 0; }
       price.textContent = '';
       if (P) {
         var monthly = (w ? P.wingman_monthly : 0) + (ff ? P.friendlyflare_monthly : 0) + h * P.hour_rate;
-        var audit = au ? (w ? P.audit_yearly.with_wingman : P.audit_yearly.without_wingman) : 0, training = tr ? P.training_yearly : 0;
+        var audit = au ? (w ? P.audit_yearly.with_wingman : P.audit_yearly.without_wingman) : 0, training = tr ? P.training_yearly : 0, pentest = pt ? n * PT.credit_price : 0;
+        var yearly = monthly * 12 + audit + training + pentest, perMonth = yearly / 12;
+        var mo = ' / ' + cfg.price.per_month, yr = ' / ' + cfg.price.per_year;
         price.appendChild(el('span', 'sample', cfg.price.approx));
-        price.appendChild(el('p', 'amount', money(monthly) + ' ' + cfg.price.monthly));
+        price.appendChild(el('p', 'amount', money(Math.round(perMonth * 100) / 100) + ' ' + cfg.price.monthly));
         var br = document.createElement('ul'); br.className = 'breakdown';
         function row(a, b) { var li = document.createElement('li'); li.appendChild(el('span', '', a)); li.appendChild(el('span', '', b)); br.appendChild(li); }
-        if (w) row(L.wingman[0], money(P.wingman_monthly));
-        if (ff) row(L.friendlyflare[0], money(P.friendlyflare_monthly));
-        if (h > 0) row(L.hours[0] + ', ' + h + ' h', money(h * P.hour_rate));
-        if (au) row(cfg.price.audit + ', ' + cfg.price.per_year, money(audit));
-        if (tr) row(cfg.price.training + ', ' + cfg.price.per_year, money(training));
-        row(cfg.price.total, money(monthly * 12 + audit + training));
+        if (w) row(L.wingman[0], money(P.wingman_monthly) + mo);
+        if (ff) row(L.friendlyflare[0], money(P.friendlyflare_monthly) + mo);
+        if (h > 0) row(L.hours[0] + ', ' + h + ' h', money(h * P.hour_rate) + mo);
+        if (au) row(cfg.price.audit, money(audit) + yr);
+        if (tr) row(cfg.price.training, money(training) + yr);
+        if (pt && n > 0) row(cfg.price.pentest + ', ' + n, money(pentest) + yr);
+        row(cfg.price.total, money(yearly));
         price.appendChild(br);
-        price.appendChild(el('p', 'hint', cfg.price.vat));
-        est = money(monthly) + ' ' + cfg.price.monthly + (au ? '; ' + cfg.price.audit + ' ' + money(audit) + ' ' + cfg.price.per_year : '') + (tr ? '; ' + cfg.price.training + ' ' + money(training) + ' ' + cfg.price.per_year : '') + '; ' + cfg.price.total + ' ' + money(monthly * 12 + audit + training);
+        price.appendChild(el('p', 'hint', cfg.price.spread + ' ' + cfg.price.vat));
+        est = money(Math.round(perMonth * 100) / 100) + ' ' + cfg.price.monthly + '; ' + cfg.price.total + ' ' + money(yearly)
+          + ' (' + [w && 'Wingman', ff && 'FriendlyFlare', h + ' h', au && cfg.price.audit + ' ' + money(audit), tr && cfg.price.training + ' ' + money(training), pt && n > 0 && cfg.price.pentest + ' ' + n + ' = ' + money(pentest)].filter(Boolean).join(', ') + ')';
       } else {
         price.appendChild(el('p', 'hint', cfg.price.vat));
       }
       form.querySelector('input[name="package"]').value = (st ? st.nextElementSibling.textContent : '') + ' || ' + items.map(function (i) { return i[0] + ': ' + i[1]; }).join(' | ');
       form.querySelector('input[name="estimate"]').value = est;
     }
+    var reset = form.querySelector('.pt-reset');
+    if (reset) reset.addEventListener('click', function () { manual = false; update(); });
     form.addEventListener('change', update); form.addEventListener('input', update); update();
   });
 })();

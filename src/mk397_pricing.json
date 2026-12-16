@@ -14,5 +14,42 @@
     "with_wingman": 1000,
     "without_wingman": 4800
   },
-  "training_yearly": 780
+  "training_yearly": 780,
+  "manager_hours": 8,
+  "pentest": {
+    "_comment": "PROPOSED method, not confirmed. While published is false the penetration test block is not shown on the live site. One credit is taken as one specialist hour.",
+    "published": false,
+    "credit_price": 79.5,
+    "retest_share": 0.2,
+    "items": [
+      {
+        "key": "web",
+        "credits": 24,
+        "count": true,
+        "default": 1
+      },
+      {
+        "key": "api",
+        "credits": 12,
+        "count": true,
+        "default": 0
+      },
+      {
+        "key": "mobile",
+        "credits": 24,
+        "count": true,
+        "default": 0
+      },
+      {
+        "key": "external",
+        "credits": 16,
+        "count": false
+      },
+      {
+        "key": "internal",
+        "credits": 32,
+        "count": false
+      }
+    ]
+  }
 }
