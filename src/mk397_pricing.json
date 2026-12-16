@@ -17,7 +17,7 @@
   "training_yearly": 780,
   "manager_hours": 8,
   "pentest": {
-    "_comment": "Penetration test credits. One credit is one specialist hour. Credits per item calibrated on 2026-12-16 so that 3 web applications, 2 APIs and 1 mobile app come to about 8 000 EUR per year.",
+    "_comment": "Penetration test credits. One credit is one specialist hour. Credits per item set on 2026-12-16; an API counts as half a web application.",
     "published": true,
     "credit_price": 118.5,
     "retest_share": 0.2,
@@ -30,7 +30,7 @@
       },
       {
         "key": "api",
-        "credits": 4,
+        "credits": 6,
         "count": true,
         "default": 0
       },
