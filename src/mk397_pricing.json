@@ -4,7 +4,7 @@
   "currency": "EUR",
   "wingman_monthly": 600,
   "friendlyflare_monthly": 297.5,
-  "hour_rate": 79.5,
+  "hour_rate": 118.5,
   "hours": {
     "min": 0,
     "max": 80,
@@ -17,9 +17,9 @@
   "training_yearly": 780,
   "manager_hours": 8,
   "pentest": {
-    "_comment": "PROPOSED method, not confirmed. While published is false the penetration test block is not shown on the live site. One credit is taken as one specialist hour.",
-    "published": false,
-    "credit_price": 79.5,
+    "_comment": "Penetration test credits, confirmed by the owner on 2026-12-16. One credit is one specialist hour.",
+    "published": true,
+    "credit_price": 118.5,
     "retest_share": 0.2,
     "items": [
       {
