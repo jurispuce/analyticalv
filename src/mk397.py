@@ -18,7 +18,7 @@ MK = {
    desc='Pilna MK 397 atbilstība vienā pakalpojumā: Wingman GRC platforma, FriendlyFlare tehniskā skenēšana, kiberdrošības pārvaldnieks, pašvērtējuma ziņojums, risku pārvērtēšana un regulāri auditi.',
    eyebrow='MK 397 subjektiem', h1='Pilna MK 397 atbilstība kā viens pakalpojums',
    lead='Būtisko un svarīgo pakalpojumu sniedzējiem un IKT kritiskās infrastruktūras īpašniekiem: pārvaldības platforma, tehniskā skenēšana, kiberdrošības pārvaldnieks un regulāras pārbaudes vienā līgumā ar vienu mēneša maksu.',
-   cta1='Sastādīt piedāvājumu', cta2='Kā tas notiek',
+   cta1='Saņemt piedāvājumu', cta2='Kā tas notiek',
    parts_h2='Kas ietilpst komplektā',
    parts_p='Katra daļa sedz konkrētu prasību grupu. Kopā tās veido sistēmu, kurā atbilstība tiek uzturēta visu gadu, nevis sagatavota pirms termiņa.',
    parts=[
@@ -68,12 +68,12 @@ MK = {
    auto_h2='Kas ir automatizēts un kas nav',
    auto=[('Automatizēts', ['Ārējā perimetra atklāšana un skenēšana', 'Uzdevumu un termiņu atgādinājumi', 'Risku pārskatīšanas uzdevumu izveide noteiktā laikā', 'Pašvērtējuma ziņojuma melnraksts no uzkrātajiem datiem', 'Atbilstības stāvokļa pārskats vadībai']),
          ('Dara cilvēks', ['Konstatējumu pārbaude pirms tie nonāk pie jums', 'Risku vērtējuma pamatotības pārbaude', 'Ziņojumu un dokumentu saskaņošana', 'Iekšējais audits', 'Lēmumi: tos vienmēr pieņem jūsu vadība'])],
-   next='Sastādīt piedāvājumu',
+   next='Saņemt piedāvājumu',
   ),
   offer=dict(
-   title='MK 397 atbilstības piedāvājums: sastādiet savu komplektu | Analytica',
+   title='MK 397 atbilstības piedāvājums: uzziniet izmaksas | Analytica',
    desc='Izvēlieties komplekta daļas un uzreiz redziet aptuvenās MK 397 atbilstības pakalpojuma izmaksas mēnesī. Precīzu piedāvājumu nosūtīsim uz jūsu e-pastu.',
-   h1='Sastādiet savu piedāvājumu',
+   h1='Saņemiet savu piedāvājumu',
    lead='Izvēlieties komplekta daļas un stundu apjomu. Uzreiz redzēsiet komplektu un aptuvenās izmaksas.',
    status=('Jūsu statuss', 'Ja neesat pārliecināti, izvēlieties “Vēl nezinām”. Noskaidrosim to pirmajā solī.', [('essential', 'Būtisko pakalpojumu sniedzējs'), ('important', 'Svarīgo pakalpojumu sniedzējs'), ('critical', 'IKT kritiskā infrastruktūra'), ('unknown', 'Vēl nezinām')]),
    comp=('Komplekta daļas', [
@@ -109,7 +109,7 @@ MK = {
    desc='Full compliance with Latvia\'s Cabinet Regulation 397 in one service: Wingman GRC platform, FriendlyFlare technical scanning, cybersecurity manager, self-assessment report, risk reassessment and regular audits.',
    eyebrow='For entities under Regulation 397', h1='Full Regulation 397 compliance as one service',
    lead='For essential and important service providers and owners of ICT critical infrastructure in Latvia: a management platform, technical scanning, a cybersecurity manager and regular checks in one contract with one monthly fee.',
-   cta1='Build your offer', cta2='How it works',
+   cta1='Get your offer', cta2='How it works',
    parts_h2='What the package contains',
    parts_p='Each part covers a specific group of requirements. Together they form a system in which compliance is maintained through the year, not assembled before a deadline.',
    parts=[
@@ -159,12 +159,12 @@ MK = {
    auto_h2='What is automated and what is not',
    auto=[('Automated', ['Discovery and scanning of the external perimeter', 'Task and deadline reminders', 'Creating risk review tasks on schedule', 'The draft self-assessment report from collected data', 'The compliance status report for management']),
          ('Done by a person', ['Checking findings before they reach you', 'Checking that risk assessments are justified', 'Agreeing reports and documents', 'The internal audit', 'Decisions: these are always made by your management'])],
-   next='Build your offer',
+   next='Get your offer',
   ),
   offer=dict(
-   title='Regulation 397 compliance offer: build your package | Analytica',
+   title='Regulation 397 compliance offer: see the cost | Analytica',
    desc='Choose the parts of the package and see at once the approximate monthly cost of the Regulation 397 compliance service. We send an exact offer to your email.',
-   h1='Build your offer',
+   h1='Get your offer',
    lead='Choose the parts of the package and the number of hours. You will see the package and the approximate cost at once.',
    status=('Your status', 'If you are not sure, choose "Not sure yet". We establish it in the first step.', [('essential', 'Essential service provider'), ('important', 'Important service provider'), ('critical', 'ICT critical infrastructure'), ('unknown', 'Not sure yet')]),
    comp=('Parts of the package', [
