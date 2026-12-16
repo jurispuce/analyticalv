@@ -273,3 +273,5 @@ p { margin: 0; }
 .method summary { cursor: pointer; font-weight: 600; }
 .method .req { min-width: 0; margin-top: var(--space-2); }
 .method[open] summary { margin-bottom: var(--space-2); }
+
+form.offer { display: grid; gap: var(--space-16); grid-template-columns: minmax(0, 1fr); }
