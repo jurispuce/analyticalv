@@ -244,3 +244,17 @@ p { margin: 0; }
 .offer-form input, .offer-form textarea { font: 400 16px/24px var(--font-text); color: var(--ink); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px 12px; width: 100%; min-width: 0; }
 .offer-form .trap { position: absolute; left: -9999px; }
 .offer-form button { cursor: pointer; justify-self: start; }
+
+.checks { display: grid; gap: var(--space-2); }
+.check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--graphite); }
+.check > span { display: grid; gap: 2px; }
+.check strong { font-weight: 600; }
+.slider { display: grid; gap: var(--space-2); }
+.slider input[type="range"] { width: 100%; accent-color: var(--graphite); height: 28px; }
+.hours-out { font-family: var(--font-display); font-weight: 500; font-size: 20px; line-height: 26px; font-variant-numeric: tabular-nums; }
+.price .amount { font-size: 30px; line-height: 36px; }
+.breakdown { list-style: none; margin: 0; padding: 0; display: grid; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.breakdown li { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: 6px; border-bottom: 1px solid var(--border); }
+.breakdown li:last-child { font-weight: 600; border-bottom: 0; }
+.breakdown li span:last-child { white-space: nowrap; }

@@ -245,15 +245,15 @@ def mk_body(page, lang, preview=False):
   </section>
 '''
     else:
-        f = c['f']; show_price = PRICING['published'] or preview
-        cfg = {'modules': c['modules'], 'price': c['price'], 'lang': lang,
-               'pricing': ({k: PRICING[k] for k in ('monthly', 'onboarding', 'currency', 'sample')} if show_price else None)}
-        def fs(key, legend, hint, opts):
-            o_ = ''.join(f'<label class="opt"><input type="radio" name="{key}" value="{v}"{" checked" if i == 0 else ""}><span>{l}</span></label>' for i, (v, l) in enumerate(opts))
-            return f'<fieldset><legend>{legend}</legend><div class="opts">{o_}</div>' + (f'<p class="hint">{hint}</p>' if hint else '') + '</fieldset>'
-        ex_legend, ex = c['extras']
-        extras = f'<fieldset><legend>{ex_legend}</legend><div class="opts">' + ''.join(f'<label class="opt"><input type="checkbox" name="extras" value="{v}"><span>{l}</span></label>' for v, l in ex) + '</div></fieldset>'
-        fallback = ''.join(f'<li><strong>{m["title"]}</strong></li>' for m in c['modules'] if m['key'] != 'support')
+        f = c['f']; P = PRICING if PRICING['published'] else None
+        cfg = {'lines': c['lines'], 'selfdetail': c['selfdetail'], 'price': c['price'], 'lang': lang, 'unit': c['hours'][2], 'pricing': P}
+        st = c['status']
+        status = f'<fieldset><legend>{st[0]}</legend><div class="opts">' + ''.join(f'<label class="opt"><input type="radio" name="status" value="{v}"{" checked" if i == 0 else ""}><span>{l}</span></label>' for i, (v, l) in enumerate(st[2])) + f'</div><p class="hint">{st[1]}</p></fieldset>'
+        comp = f'<fieldset><legend>{c["comp"][0]}</legend><div class="checks">' + ''.join(f'<label class="check"><input type="checkbox" name="{n}" value="yes"{" checked" if on else ""}><span><strong>{l}</strong><span class="hint">{h}</span></span></label>' for n, l, h, on in c['comp'][1]) + '</div></fieldset>'
+        hr = PRICING['hours']
+        hours = f'<fieldset><legend>{c["hours"][0]}</legend><div class="slider"><input type="range" name="hours" min="{hr["min"]}" max="{hr["max"]}" step="1" value="{hr["default"]}" aria-label="{c["hours"][0]}"><output class="hours-out">{hr["default"]} {c["hours"][2]}</output></div><p class="hint">{c["hours"][1]}</p></fieldset>'
+        L = c['lines']
+        fallback = ''.join(f'<li><strong>{L[k][0]}</strong></li>' for k in ('wingman', 'friendlyflare', 'hours', 'self', 'risk', 'audit'))
         main = f'''  <section class="page-hero">
     <div class="wrap">
       <h1>{c['h1']}</h1>
@@ -270,13 +270,14 @@ def mk_body(page, lang, preview=False):
         <input type="hidden" name="estimate" value="">
         <div class="cfg">
           <div class="cfg-inputs">
-            {''.join(fs(*q) for q in c['q'])}
-            {extras}
+            {status}
+            {comp}
+            {hours}
           </div>
           <aside class="cfg-summary" aria-live="polite">
             <h2>{c['sum_h2']}</h2>
             <ul class="cfg-list">{fallback}</ul>
-            <div class="price"><p class="hint">{c['price']['none']}</p></div>
+            <div class="price"><p class="hint">{c['price']['vat']}</p></div>
           </aside>
         </div>
         <div class="offer-form">
@@ -345,44 +346,58 @@ MENU_JS = """<script>
 </script>
 """
 CFG_JS = """<script>
-/* MK 397 offer configurator: composes the package from the answers and, when a price list is published, the monthly fee. */
+/* MK 397 offer configurator: composes the package and the approximate cost from the choices. */
 (function () {
   document.querySelectorAll('form[data-configurator]').forEach(function (form) {
-    var cfg = JSON.parse(form.querySelector('script[type="application/json"]').textContent);
-    var list = form.querySelector('.cfg-list'), price = form.querySelector('.price');
-    function val(n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : null; }
-    function label(n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.nextElementSibling.textContent : ''; }
-    function ok(rule, v, extras) { if (!rule) return true; if (rule.extra) return extras.indexOf(rule.extra) >= 0; return v[rule.field] === rule.eq; }
-    function money(n) { return String(Math.round(n)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0') + '\\u00a0' + cfg.pricing.currency; }
+    var cfg = JSON.parse(form.querySelector('script[type="application/json"]').textContent), P = cfg.pricing, L = cfg.lines;
+    var list = form.querySelector('.cfg-list'), price = form.querySelector('.price'), range = form.querySelector('input[name="hours"]'), out = form.querySelector('.hours-out');
+    function on(n) { var el = form.querySelector('input[name="' + n + '"]'); return !!(el && el.checked); }
+    function money(n) {
+      var s = (Math.round(n * 100) % 100 === 0) ? String(Math.round(n)) : n.toFixed(2);
+      var parts = s.split('.'); parts[0] = parts[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0');
+      return parts.join(cfg.lang === 'lv' ? ',' : '.') + '\\u00a0' + P.currency;
+    }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; }
     function update() {
-      var v = {}; ['status', 'employees', 'systems', 'domains', 'manager'].forEach(function (k) { v[k] = val(k); });
-      var extras = [].map.call(form.querySelectorAll('input[name="extras"]:checked'), function (e) { return e.value; });
-      list.textContent = ''; var lines = [];
-      cfg.modules.forEach(function (m) {
-        if (!ok(m['if'], v, extras)) return;
-        var d = typeof m.detail === 'string' ? m.detail : (m.detail[v[m.by]] || '');
-        var li = document.createElement('li'), s = document.createElement('strong'), sp = document.createElement('span');
-        s.textContent = m.title; sp.textContent = d; li.appendChild(s); li.appendChild(sp); list.appendChild(li);
-        lines.push(m.title + (d ? ': ' + d : ''));
-      });
+      var st = form.querySelector('input[name="status"]:checked'), status = st ? st.value : 'unknown';
+      var w = on('wingman'), ff = on('friendlyflare'), au = on('audit'), tr = on('training'), mg = on('manager'), h = Number(range.value);
+      var items = [];
+      if (w) items.push(L.wingman);
+      if (ff) items.push(L.friendlyflare);
+      if (h > 0) items.push([L.hours[0], L.hours[1].replace('{h}', h)]);
+      if (mg) items.push(L.manager);
+      items.push([L.self[0], cfg.selfdetail[status] + '.' + (w ? L.self[1] : L.self[2])]);
+      items.push([L.risk[0], w ? L.risk[1] : L.risk[2]]);
+      if (au) items.push([L.audit[0], w ? L.audit[1] : L.audit[2]]);
+      if (tr) items.push(L.training);
+      list.textContent = '';
+      items.forEach(function (it) { var li = document.createElement('li'); li.appendChild(el('strong', '', it[0])); li.appendChild(el('span', '', it[1])); list.appendChild(li); });
+      out.textContent = h + ' ' + cfg.unit + (P ? ' · ' + money(h * P.hour_rate) : '');
       var est = '';
       price.textContent = '';
-      if (cfg.pricing) {
-        var monthly = 0;
-        cfg.pricing.monthly.forEach(function (c) { if (ok(c['if'], v, extras)) monthly += c.by ? (c.values[v[c.by]] || 0) : c.amount; });
-        var onboarding = cfg.pricing.onboarding.values[v[cfg.pricing.onboarding.by]] || 0;
-        if (cfg.pricing.sample) { var b = document.createElement('span'); b.className = 'sample'; b.textContent = cfg.price.sample; price.appendChild(b); }
-        var a = document.createElement('p'); a.className = 'amount'; a.textContent = money(monthly); price.appendChild(a);
-        var h = document.createElement('p'); h.className = 'hint'; h.textContent = cfg.price.monthly + ' · ' + cfg.price.onboarding + ': ' + money(onboarding); price.appendChild(h);
-        est = money(monthly) + ' ' + cfg.price.monthly + '; ' + cfg.price.onboarding + ': ' + money(onboarding) + (cfg.pricing.sample ? ' [' + cfg.price.sample + ']' : '');
+      if (P) {
+        var monthly = (w ? P.wingman_monthly : 0) + (ff ? P.friendlyflare_monthly : 0) + h * P.hour_rate;
+        var audit = au ? (w ? P.audit_yearly.with_wingman : P.audit_yearly.without_wingman) : 0, training = tr ? P.training_yearly : 0;
+        price.appendChild(el('span', 'sample', cfg.price.approx));
+        price.appendChild(el('p', 'amount', money(monthly) + ' ' + cfg.price.monthly));
+        var br = document.createElement('ul'); br.className = 'breakdown';
+        function row(a, b) { var li = document.createElement('li'); li.appendChild(el('span', '', a)); li.appendChild(el('span', '', b)); br.appendChild(li); }
+        if (w) row(L.wingman[0], money(P.wingman_monthly));
+        if (ff) row(L.friendlyflare[0], money(P.friendlyflare_monthly));
+        if (h > 0) row(L.hours[0] + ', ' + h + ' h', money(h * P.hour_rate));
+        if (au) row(cfg.price.audit + ', ' + cfg.price.per_year, money(audit));
+        if (tr) row(cfg.price.training + ', ' + cfg.price.per_year, money(training));
+        row(cfg.price.total, money(monthly * 12 + audit + training));
+        price.appendChild(br);
+        price.appendChild(el('p', 'hint', cfg.price.vat));
+        est = money(monthly) + ' ' + cfg.price.monthly + (au ? '; ' + cfg.price.audit + ' ' + money(audit) + ' ' + cfg.price.per_year : '') + (tr ? '; ' + cfg.price.training + ' ' + money(training) + ' ' + cfg.price.per_year : '') + '; ' + cfg.price.total + ' ' + money(monthly * 12 + audit + training);
       } else {
-        var n = document.createElement('p'); n.className = 'hint'; n.textContent = cfg.price.none; price.appendChild(n);
+        price.appendChild(el('p', 'hint', cfg.price.vat));
       }
-      var answers = ['status', 'employees', 'systems', 'domains', 'manager'].map(function (k) { return label(k); }).join(' | ');
-      form.querySelector('input[name="package"]').value = answers + ' || ' + lines.join(' | ');
+      form.querySelector('input[name="package"]').value = (st ? st.nextElementSibling.textContent : '') + ' || ' + items.map(function (i) { return i[0] + ': ' + i[1]; }).join(' | ');
       form.querySelector('input[name="estimate"]').value = est;
     }
-    form.addEventListener('change', update); update();
+    form.addEventListener('change', update); form.addEventListener('input', update); update();
   });
 })();
 </script>
@@ -440,7 +455,7 @@ views = []
 for lang in LANGS:
     for page in ALL:
         view = f'{lang}-{page}'; other, label, aria = SWITCH[lang]
-        b = body(page, lang, preview=True).replace('@@LANG@@', f'<a class="lang" href="#" data-go="{other}-{page}" aria-label="{aria}">{label}</a>')
+        b = body(page, lang).replace('@@LANG@@', f'<a class="lang" href="#" data-go="{other}-{page}" aria-label="{aria}">{label}</a>')
         if view != 'lv-home':
             b = re.sub(r'id="([a-z]+)"', lambda x: f'id="{view}-{x.group(1)}"', b)
             b = re.sub(r'href="#([a-z]+)"', lambda x: f'href="#{view}-{x.group(1)}"', b)

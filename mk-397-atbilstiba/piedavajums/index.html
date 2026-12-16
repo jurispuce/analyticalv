@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MK 397 atbilstības piedāvājums: sastādiet savu komplektu | Analytica</title>
-<meta name="description" content="Atbildiet uz pieciem jautājumiem un uzreiz redziet, kāds MK 397 atbilstības pakalpojumu komplekts atbilst jūsu organizācijai. Piedāvājumu nosūtīsim uz jūsu e-pastu.">
+<meta name="description" content="Izvēlieties komplekta daļas un uzreiz redziet aptuvenās MK 397 atbilstības pakalpojuma izmaksas mēnesī. Precīzu piedāvājumu nosūtīsim uz jūsu e-pastu.">
 <link rel="canonical" href="https://analytica.lv/mk-397-atbilstiba/piedavajums/">
 <link rel="alternate" hreflang="lv" href="https://analytica.lv/mk-397-atbilstiba/piedavajums/">
 <link rel="alternate" hreflang="en" href="https://analytica.lv/en/cabinet-regulation-397-compliance/offer/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Analytica">
 <meta property="og:title" content="MK 397 atbilstības piedāvājums: sastādiet savu komplektu | Analytica">
-<meta property="og:description" content="Atbildiet uz pieciem jautājumiem un uzreiz redziet, kāds MK 397 atbilstības pakalpojumu komplekts atbilst jūsu organizācijai. Piedāvājumu nosūtīsim uz jūsu e-pastu.">
+<meta property="og:description" content="Izvēlieties komplekta daļas un uzreiz redziet aptuvenās MK 397 atbilstības pakalpojuma izmaksas mēnesī. Precīzu piedāvājumu nosūtīsim uz jūsu e-pastu.">
 <meta property="og:url" content="https://analytica.lv/mk-397-atbilstiba/piedavajums/">
 <meta property="og:locale" content="lv_LV">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://analytica.lv/#organization", "name": "Analytica", "legalName": "SIA Analytica", "url": "https://analytica.lv/", "logo": "https://analytica.lv/assets/analytica-logo.svg", "foundingDate": "2006", "telephone": "+37167471283", "address": {"@type": "PostalAddress", "streetAddress": "Dzeņu iela 3", "addressLocality": "Sigulda", "postalCode": "LV-2150", "addressCountry": "LV"}, "areaServed": [{"@type": "Country", "name": "Latvia"}, "Europe"], "knowsAbout": ["ISO/IEC 27001", "MK noteikumi Nr. 397", "Nacionālās kiberdrošības likums", "NIS 2", "DORA", "penetration testing"]}]}</script>
@@ -267,6 +267,20 @@ p { margin: 0; }
 .offer-form input, .offer-form textarea { font: 400 16px/24px var(--font-text); color: var(--ink); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px 12px; width: 100%; min-width: 0; }
 .offer-form .trap { position: absolute; left: -9999px; }
 .offer-form button { cursor: pointer; justify-self: start; }
+
+.checks { display: grid; gap: var(--space-2); }
+.check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--graphite); }
+.check > span { display: grid; gap: 2px; }
+.check strong { font-weight: 600; }
+.slider { display: grid; gap: var(--space-2); }
+.slider input[type="range"] { width: 100%; accent-color: var(--graphite); height: 28px; }
+.hours-out { font-family: var(--font-display); font-weight: 500; font-size: 20px; line-height: 26px; font-variant-numeric: tabular-nums; }
+.price .amount { font-size: 30px; line-height: 36px; }
+.breakdown { list-style: none; margin: 0; padding: 0; display: grid; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.breakdown li { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: 6px; border-bottom: 1px solid var(--border); }
+.breakdown li:last-child { font-weight: 600; border-bottom: 0; }
+.breakdown li span:last-child { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -303,26 +317,27 @@ p { margin: 0; }
   <section class="page-hero">
     <div class="wrap">
       <h1>Sastādiet savu piedāvājumu</h1>
-      <p class="lead">Atbildiet uz pieciem jautājumiem un uzreiz redzēsiet komplektu, ko piedāvājam jūsu organizācijai.</p>
+      <p class="lead">Izvēlieties komplekta daļas un stundu apjomu. Uzreiz redzēsiet komplektu un aptuvenās izmaksas.</p>
     </div>
   </section>
   <section class="section">
     <div class="wrap">
       <form class="offer" name="mk397-offer" method="POST" action="/paldies/" data-netlify="true" netlify-honeypot="bot-field" data-preview-note="Šis ir priekšskatījums: forma pieprasījumus nosūta tikai publicētajā lapā." data-configurator>
-        <script type="application/json">{"modules": [{"key": "wingman", "title": "Wingman GRC platforma", "detail": "MK 397 prasību reģistrs, riski, plāni, uzdevumi un pierādījumi"}, {"key": "friendlyflare", "title": "FriendlyFlare skenēšana", "by": "domains", "detail": {"d1": "Līdz 3 domēniem, nepārtraukta atklāšana un skenēšana", "d2": "4–10 domēni, nepārtraukta atklāšana un skenēšana", "d3": "Vairāk nekā 10 domēni, nepārtraukta atklāšana un skenēšana"}}, {"key": "manager", "title": "Kiberdrošības pārvaldnieks ārpakalpojumā", "detail": "Analytica speciālists ar komandu aiz viņa", "if": {"field": "manager", "eq": "outsourced"}}, {"key": "support", "title": "Atbalsts jūsu kiberdrošības pārvaldniekam", "detail": "Metodika, pārbaude un otrs viedoklis", "if": {"field": "manager", "eq": "own"}}, {"key": "selfassessment", "title": "Pašvērtējuma ziņojums", "by": "status", "detail": {"critical": "Reizi gadā, līdz 1. oktobrim", "essential": "Reizi trijos gados; reizi gadā, ja ir A klases sistēma", "important": "Reizi trijos gados; reizi gadā, ja ir A klases sistēma", "unknown": "Biežumu noteiksim, kad būs noskaidrots statuss"}}, {"key": "risk", "title": "Risku pārvērtēšana", "detail": "Ceturkšņa cikls ar automātiskiem uzdevumiem un mūsu uzraudzību"}, {"key": "audit", "title": "Iekšējais audits", "by": "systems", "detail": {"s1": "Reizi gadā, līdz 5 sistēmām", "s2": "Reizi gadā, 6–20 sistēmas", "s3": "Reizi gadā, vairāk nekā 20 sistēmas"}}, {"key": "training", "title": "Darbinieku apmācības", "detail": "Kiberdrošības apmācības visiem darbiniekiem", "if": {"extra": "training"}}, {"key": "pentest", "title": "Ielaušanās tests", "detail": "Plānots kopā ar jums; A klases sistēmām vismaz reizi trijos gados", "if": {"extra": "pentest"}}], "price": {"monthly": "mēnesī, bez PVN", "onboarding": "Vienreizēja ieviešana", "none": "Mēneša maksu aprēķināsim pēc jūsu atbildēm un nosūtīsim kopā ar piedāvājumu.", "sample": "Parauga cenas", "from_": "no"}, "lang": "lv", "pricing": null}</script>
+        <script type="application/json">{"lines": {"wingman": ["Wingman GRC platforma", "MK 397 prasību reģistrs, riski, plāni, uzdevumi un pierādījumi"], "friendlyflare": ["FriendlyFlare skenēšana", "Nepārtraukta atklāšana un skenēšana, analītiķa pārbaudīti konstatējumi"], "hours": ["Analytica pakalpojumi", "{h} h mēnesī"], "manager": ["Kiberdrošības pārvaldnieks ārpakalpojumā", "Analytica stundu ietvaros; apjomu precizēsim piedāvājumā"], "self": ["Pašvērtējuma ziņojums", " Melnraksts top automātiski no Wingman datiem.", " Sagatavojam Analytica stundu ietvaros."], "risk": ["Risku pārvērtēšana", "Automatizēts cikls Wingman platformā ar mūsu uzraudzību", "Pārskatīšana Analytica stundu ietvaros, bez automatizācijas"], "audit": ["Iekšējais audits", "Reizi gadā, ar pierādījumiem no Wingman", "Reizi gadā, pierādījumus apkopojam auditā"], "training": ["Darbinieku apmācības", "Interaktīva tiešsaistes platforma visiem darbiniekiem, ar uzskaiti par apmācību izpildi"]}, "selfdetail": {"critical": "Reizi gadā, līdz 1. oktobrim", "essential": "Reizi trijos gados; reizi gadā, ja ir A klases sistēma", "important": "Reizi trijos gados; reizi gadā, ja ir A klases sistēma", "unknown": "Biežumu noteiksim, kad būs noskaidrots statuss"}, "price": {"approx": "Aptuvenās izmaksas", "monthly": "mēnesī", "training": "Darbinieku apmācības", "audit": "Iekšējais audits", "per_year": "gadā", "total": "Kopā gadā", "vat": "Cenas bez PVN. Precīzu piedāvājumu nosūtīsim pēc pieprasījuma."}, "lang": "lv", "unit": "h mēnesī", "pricing": {"_comment": "Price list for the MK 397 offer configurator, in EUR excluding VAT. Shown on the live site while published is true.", "published": true, "currency": "EUR", "wingman_monthly": 600, "friendlyflare_monthly": 297.5, "hour_rate": 79.5, "hours": {"min": 0, "max": 80, "default": 4}, "audit_yearly": {"with_wingman": 1000, "without_wingman": 4800}, "training_yearly": 780}}</script>
         <input type="hidden" name="form-name" value="mk397-offer">
         <input type="hidden" name="language" value="lv">
         <input type="hidden" name="package" value="">
         <input type="hidden" name="estimate" value="">
         <div class="cfg">
           <div class="cfg-inputs">
-            <fieldset><legend>Jūsu statuss</legend><div class="opts"><label class="opt"><input type="radio" name="status" value="essential" checked><span>Būtisko pakalpojumu sniedzējs</span></label><label class="opt"><input type="radio" name="status" value="important"><span>Svarīgo pakalpojumu sniedzējs</span></label><label class="opt"><input type="radio" name="status" value="critical"><span>IKT kritiskā infrastruktūra</span></label><label class="opt"><input type="radio" name="status" value="unknown"><span>Vēl nezinām</span></label></div><p class="hint">Ja neesat pārliecināti, izvēlieties “Vēl nezinām”. Noskaidrosim to pirmajā solī.</p></fieldset><fieldset><legend>Darbinieku skaits</legend><div class="opts"><label class="opt"><input type="radio" name="employees" value="e1" checked><span>Līdz 50</span></label><label class="opt"><input type="radio" name="employees" value="e2"><span>50–249</span></label><label class="opt"><input type="radio" name="employees" value="e3"><span>250–999</span></label><label class="opt"><input type="radio" name="employees" value="e4"><span>1000 un vairāk</span></label></div></fieldset><fieldset><legend>Informācijas sistēmas tvērumā</legend><div class="opts"><label class="opt"><input type="radio" name="systems" value="s1" checked><span>1–5</span></label><label class="opt"><input type="radio" name="systems" value="s2"><span>6–20</span></label><label class="opt"><input type="radio" name="systems" value="s3"><span>Vairāk nekā 20</span></label></div><p class="hint">Sistēmas, kas nodrošina jūsu būtisko vai svarīgo pakalpojumu.</p></fieldset><fieldset><legend>No interneta pieejamie domēni</legend><div class="opts"><label class="opt"><input type="radio" name="domains" value="d1" checked><span>1–3</span></label><label class="opt"><input type="radio" name="domains" value="d2"><span>4–10</span></label><label class="opt"><input type="radio" name="domains" value="d3"><span>Vairāk nekā 10</span></label></div><p class="hint">Galvenie domēni, piemēram, uznemums.lv. Apakšdomēnus atradīsim paši.</p></fieldset><fieldset><legend>Kiberdrošības pārvaldnieks</legend><div class="opts"><label class="opt"><input type="radio" name="manager" value="own" checked><span>Mums ir savs</span></label><label class="opt"><input type="radio" name="manager" value="outsourced"><span>Vajadzīgs ārpakalpojumā</span></label></div></fieldset>
-            <fieldset><legend>Papildu</legend><div class="opts"><label class="opt"><input type="checkbox" name="extras" value="training"><span>Darbinieku apmācības (prasītas vismaz reizi gadā)</span></label><label class="opt"><input type="checkbox" name="extras" value="pentest"><span>Ielaušanās tests (A klases sistēmām prasīts reizi trijos gados)</span></label></div></fieldset>
+            <fieldset><legend>Jūsu statuss</legend><div class="opts"><label class="opt"><input type="radio" name="status" value="essential" checked><span>Būtisko pakalpojumu sniedzējs</span></label><label class="opt"><input type="radio" name="status" value="important"><span>Svarīgo pakalpojumu sniedzējs</span></label><label class="opt"><input type="radio" name="status" value="critical"><span>IKT kritiskā infrastruktūra</span></label><label class="opt"><input type="radio" name="status" value="unknown"><span>Vēl nezinām</span></label></div><p class="hint">Ja neesat pārliecināti, izvēlieties “Vēl nezinām”. Noskaidrosim to pirmajā solī.</p></fieldset>
+            <fieldset><legend>Komplekta daļas</legend><div class="checks"><label class="check"><input type="checkbox" name="wingman" value="yes" checked><span><strong>Wingman GRC platforma</strong><span class="hint">Prasību reģistrs, riski, plāni, uzdevumi un pierādījumi vienuviet</span></span></label><label class="check"><input type="checkbox" name="friendlyflare" value="yes" checked><span><strong>FriendlyFlare skenēšana</strong><span class="hint">Nepārtraukta ārējās uzbrukuma virsmas atklāšana un skenēšana</span></span></label><label class="check"><input type="checkbox" name="audit" value="yes" checked><span><strong>Iekšējais audits reizi gadā</strong><span class="hint">Ar Wingman audits ir lētāks, jo pierādījumi jau ir platformā</span></span></label><label class="check"><input type="checkbox" name="training" value="yes"><span><strong>Darbinieku apmācības</strong><span class="hint">Interaktīva tiešsaistes platforma, cena nav atkarīga no darbinieku skaita</span></span></label><label class="check"><input type="checkbox" name="manager" value="yes"><span><strong>Kiberdrošības pārvaldnieks ārpakalpojumā</strong><span class="hint">Ietilpst Analytica stundās; stundu skaitu precizēsim piedāvājumā</span></span></label></div></fieldset>
+            <fieldset><legend>Analytica pakalpojumi</legend><div class="slider"><input type="range" name="hours" min="0" max="80" step="1" value="4" aria-label="Analytica pakalpojumi"><output class="hours-out">4 h mēnesī</output></div><p class="hint">Speciālistu stundas mēnesī: pašvērtējuma ziņojums, risku pārvērtēšanas uzraudzība, konsultācijas un atbalsts. Sākumam parasti pietiek ar 4 stundām.</p></fieldset>
           </div>
           <aside class="cfg-summary" aria-live="polite">
             <h2>Jūsu komplekts</h2>
-            <ul class="cfg-list"><li><strong>Wingman GRC platforma</strong></li><li><strong>FriendlyFlare skenēšana</strong></li><li><strong>Kiberdrošības pārvaldnieks ārpakalpojumā</strong></li><li><strong>Pašvērtējuma ziņojums</strong></li><li><strong>Risku pārvērtēšana</strong></li><li><strong>Iekšējais audits</strong></li><li><strong>Darbinieku apmācības</strong></li><li><strong>Ielaušanās tests</strong></li></ul>
-            <div class="price"><p class="hint">Mēneša maksu aprēķināsim pēc jūsu atbildēm un nosūtīsim kopā ar piedāvājumu.</p></div>
+            <ul class="cfg-list"><li><strong>Wingman GRC platforma</strong></li><li><strong>FriendlyFlare skenēšana</strong></li><li><strong>Analytica pakalpojumi</strong></li><li><strong>Pašvērtējuma ziņojums</strong></li><li><strong>Risku pārvērtēšana</strong></li><li><strong>Iekšējais audits</strong></li></ul>
+            <div class="price"><p class="hint">Cenas bez PVN. Precīzu piedāvājumu nosūtīsim pēc pieprasījuma.</p></div>
           </aside>
         </div>
         <div class="offer-form">
@@ -361,44 +376,58 @@ p { margin: 0; }
 })();
 </script>
 <script>
-/* MK 397 offer configurator: composes the package from the answers and, when a price list is published, the monthly fee. */
+/* MK 397 offer configurator: composes the package and the approximate cost from the choices. */
 (function () {
   document.querySelectorAll('form[data-configurator]').forEach(function (form) {
-    var cfg = JSON.parse(form.querySelector('script[type="application/json"]').textContent);
-    var list = form.querySelector('.cfg-list'), price = form.querySelector('.price');
-    function val(n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : null; }
-    function label(n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.nextElementSibling.textContent : ''; }
-    function ok(rule, v, extras) { if (!rule) return true; if (rule.extra) return extras.indexOf(rule.extra) >= 0; return v[rule.field] === rule.eq; }
-    function money(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0' + cfg.pricing.currency; }
+    var cfg = JSON.parse(form.querySelector('script[type="application/json"]').textContent), P = cfg.pricing, L = cfg.lines;
+    var list = form.querySelector('.cfg-list'), price = form.querySelector('.price'), range = form.querySelector('input[name="hours"]'), out = form.querySelector('.hours-out');
+    function on(n) { var el = form.querySelector('input[name="' + n + '"]'); return !!(el && el.checked); }
+    function money(n) {
+      var s = (Math.round(n * 100) % 100 === 0) ? String(Math.round(n)) : n.toFixed(2);
+      var parts = s.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+      return parts.join(cfg.lang === 'lv' ? ',' : '.') + '\u00a0' + P.currency;
+    }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; }
     function update() {
-      var v = {}; ['status', 'employees', 'systems', 'domains', 'manager'].forEach(function (k) { v[k] = val(k); });
-      var extras = [].map.call(form.querySelectorAll('input[name="extras"]:checked'), function (e) { return e.value; });
-      list.textContent = ''; var lines = [];
-      cfg.modules.forEach(function (m) {
-        if (!ok(m['if'], v, extras)) return;
-        var d = typeof m.detail === 'string' ? m.detail : (m.detail[v[m.by]] || '');
-        var li = document.createElement('li'), s = document.createElement('strong'), sp = document.createElement('span');
-        s.textContent = m.title; sp.textContent = d; li.appendChild(s); li.appendChild(sp); list.appendChild(li);
-        lines.push(m.title + (d ? ': ' + d : ''));
-      });
+      var st = form.querySelector('input[name="status"]:checked'), status = st ? st.value : 'unknown';
+      var w = on('wingman'), ff = on('friendlyflare'), au = on('audit'), tr = on('training'), mg = on('manager'), h = Number(range.value);
+      var items = [];
+      if (w) items.push(L.wingman);
+      if (ff) items.push(L.friendlyflare);
+      if (h > 0) items.push([L.hours[0], L.hours[1].replace('{h}', h)]);
+      if (mg) items.push(L.manager);
+      items.push([L.self[0], cfg.selfdetail[status] + '.' + (w ? L.self[1] : L.self[2])]);
+      items.push([L.risk[0], w ? L.risk[1] : L.risk[2]]);
+      if (au) items.push([L.audit[0], w ? L.audit[1] : L.audit[2]]);
+      if (tr) items.push(L.training);
+      list.textContent = '';
+      items.forEach(function (it) { var li = document.createElement('li'); li.appendChild(el('strong', '', it[0])); li.appendChild(el('span', '', it[1])); list.appendChild(li); });
+      out.textContent = h + ' ' + cfg.unit + (P ? ' · ' + money(h * P.hour_rate) : '');
       var est = '';
       price.textContent = '';
-      if (cfg.pricing) {
-        var monthly = 0;
-        cfg.pricing.monthly.forEach(function (c) { if (ok(c['if'], v, extras)) monthly += c.by ? (c.values[v[c.by]] || 0) : c.amount; });
-        var onboarding = cfg.pricing.onboarding.values[v[cfg.pricing.onboarding.by]] || 0;
-        if (cfg.pricing.sample) { var b = document.createElement('span'); b.className = 'sample'; b.textContent = cfg.price.sample; price.appendChild(b); }
-        var a = document.createElement('p'); a.className = 'amount'; a.textContent = money(monthly); price.appendChild(a);
-        var h = document.createElement('p'); h.className = 'hint'; h.textContent = cfg.price.monthly + ' · ' + cfg.price.onboarding + ': ' + money(onboarding); price.appendChild(h);
-        est = money(monthly) + ' ' + cfg.price.monthly + '; ' + cfg.price.onboarding + ': ' + money(onboarding) + (cfg.pricing.sample ? ' [' + cfg.price.sample + ']' : '');
+      if (P) {
+        var monthly = (w ? P.wingman_monthly : 0) + (ff ? P.friendlyflare_monthly : 0) + h * P.hour_rate;
+        var audit = au ? (w ? P.audit_yearly.with_wingman : P.audit_yearly.without_wingman) : 0, training = tr ? P.training_yearly : 0;
+        price.appendChild(el('span', 'sample', cfg.price.approx));
+        price.appendChild(el('p', 'amount', money(monthly) + ' ' + cfg.price.monthly));
+        var br = document.createElement('ul'); br.className = 'breakdown';
+        function row(a, b) { var li = document.createElement('li'); li.appendChild(el('span', '', a)); li.appendChild(el('span', '', b)); br.appendChild(li); }
+        if (w) row(L.wingman[0], money(P.wingman_monthly));
+        if (ff) row(L.friendlyflare[0], money(P.friendlyflare_monthly));
+        if (h > 0) row(L.hours[0] + ', ' + h + ' h', money(h * P.hour_rate));
+        if (au) row(cfg.price.audit + ', ' + cfg.price.per_year, money(audit));
+        if (tr) row(cfg.price.training + ', ' + cfg.price.per_year, money(training));
+        row(cfg.price.total, money(monthly * 12 + audit + training));
+        price.appendChild(br);
+        price.appendChild(el('p', 'hint', cfg.price.vat));
+        est = money(monthly) + ' ' + cfg.price.monthly + (au ? '; ' + cfg.price.audit + ' ' + money(audit) + ' ' + cfg.price.per_year : '') + (tr ? '; ' + cfg.price.training + ' ' + money(training) + ' ' + cfg.price.per_year : '') + '; ' + cfg.price.total + ' ' + money(monthly * 12 + audit + training);
       } else {
-        var n = document.createElement('p'); n.className = 'hint'; n.textContent = cfg.price.none; price.appendChild(n);
+        price.appendChild(el('p', 'hint', cfg.price.vat));
       }
-      var answers = ['status', 'employees', 'systems', 'domains', 'manager'].map(function (k) { return label(k); }).join(' | ');
-      form.querySelector('input[name="package"]').value = answers + ' || ' + lines.join(' | ');
+      form.querySelector('input[name="package"]').value = (st ? st.nextElementSibling.textContent : '') + ' || ' + items.map(function (i) { return i[0] + ': ' + i[1]; }).join(' | ');
       form.querySelector('input[name="estimate"]').value = est;
     }
-    form.addEventListener('change', update); update();
+    form.addEventListener('change', update); form.addEventListener('input', update); update();
   });
 })();
 </script>

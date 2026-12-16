@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regulation 397 compliance offer: build your package | Analytica</title>
-<meta name="description" content="Answer five questions and see at once which Regulation 397 compliance package fits your organisation. We send the offer to your email.">
+<meta name="description" content="Choose the parts of the package and see at once the approximate monthly cost of the Regulation 397 compliance service. We send an exact offer to your email.">
 <link rel="canonical" href="https://analytica.lv/en/cabinet-regulation-397-compliance/offer/">
 <link rel="alternate" hreflang="lv" href="https://analytica.lv/mk-397-atbilstiba/piedavajums/">
 <link rel="alternate" hreflang="en" href="https://analytica.lv/en/cabinet-regulation-397-compliance/offer/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Analytica">
 <meta property="og:title" content="Regulation 397 compliance offer: build your package | Analytica">
-<meta property="og:description" content="Answer five questions and see at once which Regulation 397 compliance package fits your organisation. We send the offer to your email.">
+<meta property="og:description" content="Choose the parts of the package and see at once the approximate monthly cost of the Regulation 397 compliance service. We send an exact offer to your email.">
 <meta property="og:url" content="https://analytica.lv/en/cabinet-regulation-397-compliance/offer/">
 <meta property="og:locale" content="en_GB">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://analytica.lv/#organization", "name": "Analytica", "legalName": "SIA Analytica", "url": "https://analytica.lv/en/", "logo": "https://analytica.lv/assets/analytica-logo.svg", "foundingDate": "2006", "telephone": "+37167471283", "address": {"@type": "PostalAddress", "streetAddress": "Dzeņu iela 3", "addressLocality": "Sigulda", "postalCode": "LV-2150", "addressCountry": "LV"}, "areaServed": [{"@type": "Country", "name": "Latvia"}, "Europe"], "knowsAbout": ["ISO/IEC 27001", "MK noteikumi Nr. 397", "Nacionālās kiberdrošības likums", "NIS 2", "DORA", "penetration testing"]}]}</script>
@@ -267,6 +267,20 @@ p { margin: 0; }
 .offer-form input, .offer-form textarea { font: 400 16px/24px var(--font-text); color: var(--ink); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px 12px; width: 100%; min-width: 0; }
 .offer-form .trap { position: absolute; left: -9999px; }
 .offer-form button { cursor: pointer; justify-self: start; }
+
+.checks { display: grid; gap: var(--space-2); }
+.check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--graphite); }
+.check > span { display: grid; gap: 2px; }
+.check strong { font-weight: 600; }
+.slider { display: grid; gap: var(--space-2); }
+.slider input[type="range"] { width: 100%; accent-color: var(--graphite); height: 28px; }
+.hours-out { font-family: var(--font-display); font-weight: 500; font-size: 20px; line-height: 26px; font-variant-numeric: tabular-nums; }
+.price .amount { font-size: 30px; line-height: 36px; }
+.breakdown { list-style: none; margin: 0; padding: 0; display: grid; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.breakdown li { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: 6px; border-bottom: 1px solid var(--border); }
+.breakdown li:last-child { font-weight: 600; border-bottom: 0; }
+.breakdown li span:last-child { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -303,26 +317,27 @@ p { margin: 0; }
   <section class="page-hero">
     <div class="wrap">
       <h1>Build your offer</h1>
-      <p class="lead">Answer five questions and see at once the package we propose for your organisation.</p>
+      <p class="lead">Choose the parts of the package and the number of hours. You will see the package and the approximate cost at once.</p>
     </div>
   </section>
   <section class="section">
     <div class="wrap">
       <form class="offer" name="mk397-offer" method="POST" action="/en/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-preview-note="This is a preview: the form sends requests only on the live site." data-configurator>
-        <script type="application/json">{"modules": [{"key": "wingman", "title": "Wingman GRC platform", "detail": "Register of Regulation 397 requirements, risks, plans, tasks and evidence"}, {"key": "friendlyflare", "title": "FriendlyFlare scanning", "by": "domains", "detail": {"d1": "Up to 3 domains, continuous discovery and scanning", "d2": "4–10 domains, continuous discovery and scanning", "d3": "More than 10 domains, continuous discovery and scanning"}}, {"key": "manager", "title": "Cybersecurity manager as a service", "detail": "An Analytica specialist with a team behind them", "if": {"field": "manager", "eq": "outsourced"}}, {"key": "support", "title": "Support for your cybersecurity manager", "detail": "Method, review and a second opinion", "if": {"field": "manager", "eq": "own"}}, {"key": "selfassessment", "title": "Self-assessment report", "by": "status", "detail": {"critical": "Yearly, by 1 October", "essential": "Every three years; yearly if you have a Class A system", "important": "Every three years; yearly if you have a Class A system", "unknown": "We set the frequency once your status is established"}}, {"key": "risk", "title": "Risk reassessment", "detail": "A quarterly cycle with automatic tasks and our supervision"}, {"key": "audit", "title": "Internal audit", "by": "systems", "detail": {"s1": "Once a year, up to 5 systems", "s2": "Once a year, 6–20 systems", "s3": "Once a year, more than 20 systems"}}, {"key": "training", "title": "Staff training", "detail": "Cybersecurity training for all staff", "if": {"extra": "training"}}, {"key": "pentest", "title": "Penetration test", "detail": "Planned with you; at least every three years for Class A systems", "if": {"extra": "pentest"}}], "price": {"monthly": "per month, excluding VAT", "onboarding": "One-time onboarding", "none": "We will calculate the monthly fee from your answers and send it with the offer.", "sample": "Sample prices", "from_": "from"}, "lang": "en", "pricing": null}</script>
+        <script type="application/json">{"lines": {"wingman": ["Wingman GRC platform", "Register of Regulation 397 requirements, risks, plans, tasks and evidence"], "friendlyflare": ["FriendlyFlare scanning", "Continuous discovery and scanning, findings checked by an analyst"], "hours": ["Analytica services", "{h} h per month"], "manager": ["Cybersecurity manager as a service", "Within the Analytica hours; we set the volume in the offer"], "self": ["Self-assessment report", " The draft is built automatically from Wingman data.", " We prepare it within the Analytica hours."], "risk": ["Risk reassessment", "An automated cycle in Wingman, supervised by us", "Reviewed within the Analytica hours, without automation"], "audit": ["Internal audit", "Once a year, with evidence from Wingman", "Once a year, evidence collected during the audit"], "training": ["Staff training", "An interactive online platform for all staff, with a record of who has completed it"]}, "selfdetail": {"critical": "Yearly, by 1 October", "essential": "Every three years; yearly if you have a Class A system", "important": "Every three years; yearly if you have a Class A system", "unknown": "We set the frequency once your status is established"}, "price": {"approx": "Approximate cost", "monthly": "per month", "training": "Staff training", "audit": "Internal audit", "per_year": "per year", "total": "Total per year", "vat": "Prices exclude VAT. We send an exact offer on request."}, "lang": "en", "unit": "h per month", "pricing": {"_comment": "Price list for the MK 397 offer configurator, in EUR excluding VAT. Shown on the live site while published is true.", "published": true, "currency": "EUR", "wingman_monthly": 600, "friendlyflare_monthly": 297.5, "hour_rate": 79.5, "hours": {"min": 0, "max": 80, "default": 4}, "audit_yearly": {"with_wingman": 1000, "without_wingman": 4800}, "training_yearly": 780}}</script>
         <input type="hidden" name="form-name" value="mk397-offer">
         <input type="hidden" name="language" value="en">
         <input type="hidden" name="package" value="">
         <input type="hidden" name="estimate" value="">
         <div class="cfg">
           <div class="cfg-inputs">
-            <fieldset><legend>Your status</legend><div class="opts"><label class="opt"><input type="radio" name="status" value="essential" checked><span>Essential service provider</span></label><label class="opt"><input type="radio" name="status" value="important"><span>Important service provider</span></label><label class="opt"><input type="radio" name="status" value="critical"><span>ICT critical infrastructure</span></label><label class="opt"><input type="radio" name="status" value="unknown"><span>Not sure yet</span></label></div><p class="hint">If you are not sure, choose "Not sure yet". We establish it in the first step.</p></fieldset><fieldset><legend>Number of employees</legend><div class="opts"><label class="opt"><input type="radio" name="employees" value="e1" checked><span>Up to 50</span></label><label class="opt"><input type="radio" name="employees" value="e2"><span>50–249</span></label><label class="opt"><input type="radio" name="employees" value="e3"><span>250–999</span></label><label class="opt"><input type="radio" name="employees" value="e4"><span>1000 or more</span></label></div></fieldset><fieldset><legend>Information systems in scope</legend><div class="opts"><label class="opt"><input type="radio" name="systems" value="s1" checked><span>1–5</span></label><label class="opt"><input type="radio" name="systems" value="s2"><span>6–20</span></label><label class="opt"><input type="radio" name="systems" value="s3"><span>More than 20</span></label></div><p class="hint">The systems that deliver your essential or important service.</p></fieldset><fieldset><legend>Internet-facing domains</legend><div class="opts"><label class="opt"><input type="radio" name="domains" value="d1" checked><span>1–3</span></label><label class="opt"><input type="radio" name="domains" value="d2"><span>4–10</span></label><label class="opt"><input type="radio" name="domains" value="d3"><span>More than 10</span></label></div><p class="hint">Main domains, such as company.lv. We find the subdomains ourselves.</p></fieldset><fieldset><legend>Cybersecurity manager</legend><div class="opts"><label class="opt"><input type="radio" name="manager" value="own" checked><span>We have our own</span></label><label class="opt"><input type="radio" name="manager" value="outsourced"><span>Needed as a service</span></label></div></fieldset>
-            <fieldset><legend>Extras</legend><div class="opts"><label class="opt"><input type="checkbox" name="extras" value="training"><span>Staff training (required at least yearly)</span></label><label class="opt"><input type="checkbox" name="extras" value="pentest"><span>Penetration test (required every three years for Class A systems)</span></label></div></fieldset>
+            <fieldset><legend>Your status</legend><div class="opts"><label class="opt"><input type="radio" name="status" value="essential" checked><span>Essential service provider</span></label><label class="opt"><input type="radio" name="status" value="important"><span>Important service provider</span></label><label class="opt"><input type="radio" name="status" value="critical"><span>ICT critical infrastructure</span></label><label class="opt"><input type="radio" name="status" value="unknown"><span>Not sure yet</span></label></div><p class="hint">If you are not sure, choose "Not sure yet". We establish it in the first step.</p></fieldset>
+            <fieldset><legend>Parts of the package</legend><div class="checks"><label class="check"><input type="checkbox" name="wingman" value="yes" checked><span><strong>Wingman GRC platform</strong><span class="hint">Requirements register, risks, plans, tasks and evidence in one place</span></span></label><label class="check"><input type="checkbox" name="friendlyflare" value="yes" checked><span><strong>FriendlyFlare scanning</strong><span class="hint">Continuous discovery and scanning of the external attack surface</span></span></label><label class="check"><input type="checkbox" name="audit" value="yes" checked><span><strong>Internal audit once a year</strong><span class="hint">With Wingman the audit costs less, because the evidence is already in the platform</span></span></label><label class="check"><input type="checkbox" name="training" value="yes"><span><strong>Staff training</strong><span class="hint">An interactive online platform; the price does not depend on the number of employees</span></span></label><label class="check"><input type="checkbox" name="manager" value="yes"><span><strong>Cybersecurity manager as a service</strong><span class="hint">Included in the Analytica hours; we set the number of hours in the offer</span></span></label></div></fieldset>
+            <fieldset><legend>Analytica services</legend><div class="slider"><input type="range" name="hours" min="0" max="80" step="1" value="4" aria-label="Analytica services"><output class="hours-out">4 h per month</output></div><p class="hint">Specialist hours per month: self-assessment report, supervision of risk reassessment, advice and support. Four hours is usually enough to start.</p></fieldset>
           </div>
           <aside class="cfg-summary" aria-live="polite">
             <h2>Your package</h2>
-            <ul class="cfg-list"><li><strong>Wingman GRC platform</strong></li><li><strong>FriendlyFlare scanning</strong></li><li><strong>Cybersecurity manager as a service</strong></li><li><strong>Self-assessment report</strong></li><li><strong>Risk reassessment</strong></li><li><strong>Internal audit</strong></li><li><strong>Staff training</strong></li><li><strong>Penetration test</strong></li></ul>
-            <div class="price"><p class="hint">We will calculate the monthly fee from your answers and send it with the offer.</p></div>
+            <ul class="cfg-list"><li><strong>Wingman GRC platform</strong></li><li><strong>FriendlyFlare scanning</strong></li><li><strong>Analytica services</strong></li><li><strong>Self-assessment report</strong></li><li><strong>Risk reassessment</strong></li><li><strong>Internal audit</strong></li></ul>
+            <div class="price"><p class="hint">Prices exclude VAT. We send an exact offer on request.</p></div>
           </aside>
         </div>
         <div class="offer-form">
@@ -361,44 +376,58 @@ p { margin: 0; }
 })();
 </script>
 <script>
-/* MK 397 offer configurator: composes the package from the answers and, when a price list is published, the monthly fee. */
+/* MK 397 offer configurator: composes the package and the approximate cost from the choices. */
 (function () {
   document.querySelectorAll('form[data-configurator]').forEach(function (form) {
-    var cfg = JSON.parse(form.querySelector('script[type="application/json"]').textContent);
-    var list = form.querySelector('.cfg-list'), price = form.querySelector('.price');
-    function val(n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : null; }
-    function label(n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.nextElementSibling.textContent : ''; }
-    function ok(rule, v, extras) { if (!rule) return true; if (rule.extra) return extras.indexOf(rule.extra) >= 0; return v[rule.field] === rule.eq; }
-    function money(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0' + cfg.pricing.currency; }
+    var cfg = JSON.parse(form.querySelector('script[type="application/json"]').textContent), P = cfg.pricing, L = cfg.lines;
+    var list = form.querySelector('.cfg-list'), price = form.querySelector('.price'), range = form.querySelector('input[name="hours"]'), out = form.querySelector('.hours-out');
+    function on(n) { var el = form.querySelector('input[name="' + n + '"]'); return !!(el && el.checked); }
+    function money(n) {
+      var s = (Math.round(n * 100) % 100 === 0) ? String(Math.round(n)) : n.toFixed(2);
+      var parts = s.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+      return parts.join(cfg.lang === 'lv' ? ',' : '.') + '\u00a0' + P.currency;
+    }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; }
     function update() {
-      var v = {}; ['status', 'employees', 'systems', 'domains', 'manager'].forEach(function (k) { v[k] = val(k); });
-      var extras = [].map.call(form.querySelectorAll('input[name="extras"]:checked'), function (e) { return e.value; });
-      list.textContent = ''; var lines = [];
-      cfg.modules.forEach(function (m) {
-        if (!ok(m['if'], v, extras)) return;
-        var d = typeof m.detail === 'string' ? m.detail : (m.detail[v[m.by]] || '');
-        var li = document.createElement('li'), s = document.createElement('strong'), sp = document.createElement('span');
-        s.textContent = m.title; sp.textContent = d; li.appendChild(s); li.appendChild(sp); list.appendChild(li);
-        lines.push(m.title + (d ? ': ' + d : ''));
-      });
+      var st = form.querySelector('input[name="status"]:checked'), status = st ? st.value : 'unknown';
+      var w = on('wingman'), ff = on('friendlyflare'), au = on('audit'), tr = on('training'), mg = on('manager'), h = Number(range.value);
+      var items = [];
+      if (w) items.push(L.wingman);
+      if (ff) items.push(L.friendlyflare);
+      if (h > 0) items.push([L.hours[0], L.hours[1].replace('{h}', h)]);
+      if (mg) items.push(L.manager);
+      items.push([L.self[0], cfg.selfdetail[status] + '.' + (w ? L.self[1] : L.self[2])]);
+      items.push([L.risk[0], w ? L.risk[1] : L.risk[2]]);
+      if (au) items.push([L.audit[0], w ? L.audit[1] : L.audit[2]]);
+      if (tr) items.push(L.training);
+      list.textContent = '';
+      items.forEach(function (it) { var li = document.createElement('li'); li.appendChild(el('strong', '', it[0])); li.appendChild(el('span', '', it[1])); list.appendChild(li); });
+      out.textContent = h + ' ' + cfg.unit + (P ? ' · ' + money(h * P.hour_rate) : '');
       var est = '';
       price.textContent = '';
-      if (cfg.pricing) {
-        var monthly = 0;
-        cfg.pricing.monthly.forEach(function (c) { if (ok(c['if'], v, extras)) monthly += c.by ? (c.values[v[c.by]] || 0) : c.amount; });
-        var onboarding = cfg.pricing.onboarding.values[v[cfg.pricing.onboarding.by]] || 0;
-        if (cfg.pricing.sample) { var b = document.createElement('span'); b.className = 'sample'; b.textContent = cfg.price.sample; price.appendChild(b); }
-        var a = document.createElement('p'); a.className = 'amount'; a.textContent = money(monthly); price.appendChild(a);
-        var h = document.createElement('p'); h.className = 'hint'; h.textContent = cfg.price.monthly + ' · ' + cfg.price.onboarding + ': ' + money(onboarding); price.appendChild(h);
-        est = money(monthly) + ' ' + cfg.price.monthly + '; ' + cfg.price.onboarding + ': ' + money(onboarding) + (cfg.pricing.sample ? ' [' + cfg.price.sample + ']' : '');
+      if (P) {
+        var monthly = (w ? P.wingman_monthly : 0) + (ff ? P.friendlyflare_monthly : 0) + h * P.hour_rate;
+        var audit = au ? (w ? P.audit_yearly.with_wingman : P.audit_yearly.without_wingman) : 0, training = tr ? P.training_yearly : 0;
+        price.appendChild(el('span', 'sample', cfg.price.approx));
+        price.appendChild(el('p', 'amount', money(monthly) + ' ' + cfg.price.monthly));
+        var br = document.createElement('ul'); br.className = 'breakdown';
+        function row(a, b) { var li = document.createElement('li'); li.appendChild(el('span', '', a)); li.appendChild(el('span', '', b)); br.appendChild(li); }
+        if (w) row(L.wingman[0], money(P.wingman_monthly));
+        if (ff) row(L.friendlyflare[0], money(P.friendlyflare_monthly));
+        if (h > 0) row(L.hours[0] + ', ' + h + ' h', money(h * P.hour_rate));
+        if (au) row(cfg.price.audit + ', ' + cfg.price.per_year, money(audit));
+        if (tr) row(cfg.price.training + ', ' + cfg.price.per_year, money(training));
+        row(cfg.price.total, money(monthly * 12 + audit + training));
+        price.appendChild(br);
+        price.appendChild(el('p', 'hint', cfg.price.vat));
+        est = money(monthly) + ' ' + cfg.price.monthly + (au ? '; ' + cfg.price.audit + ' ' + money(audit) + ' ' + cfg.price.per_year : '') + (tr ? '; ' + cfg.price.training + ' ' + money(training) + ' ' + cfg.price.per_year : '') + '; ' + cfg.price.total + ' ' + money(monthly * 12 + audit + training);
       } else {
-        var n = document.createElement('p'); n.className = 'hint'; n.textContent = cfg.price.none; price.appendChild(n);
+        price.appendChild(el('p', 'hint', cfg.price.vat));
       }
-      var answers = ['status', 'employees', 'systems', 'domains', 'manager'].map(function (k) { return label(k); }).join(' | ');
-      form.querySelector('input[name="package"]').value = answers + ' || ' + lines.join(' | ');
+      form.querySelector('input[name="package"]').value = (st ? st.nextElementSibling.textContent : '') + ' || ' + items.map(function (i) { return i[0] + ': ' + i[1]; }).join(' | ');
       form.querySelector('input[name="estimate"]').value = est;
     }
-    form.addEventListener('change', update); update();
+    form.addEventListener('change', update); form.addEventListener('input', update); update();
   });
 })();
 </script>
