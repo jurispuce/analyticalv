@@ -11,7 +11,7 @@
     "default": 4
   },
   "audit_yearly": {
-    "with_wingman": 2400,
+    "with_wingman": 1000,
     "without_wingman": 4800
   },
   "training_yearly": 780,
