@@ -80,9 +80,11 @@ MK = {
    comp=('Komplekta daļas', [
     ('wingman', 'Wingman GRC platforma', 'Prasību reģistrs, riski, plāni, uzdevumi un pierādījumi vienuviet', True),
     ('friendlyflare', 'FriendlyFlare skenēšana', 'Nepārtraukta ārējās uzbrukuma virsmas atklāšana un skenēšana', True),
-    ('audit', 'Iekšējais audits reizi gadā', 'Ar Wingman audits ir lētāks, jo pierādījumi jau ir platformā', True),
-    ('training', 'Darbinieku apmācības', 'Interaktīva tiešsaistes platforma, cena nav atkarīga no darbinieku skaita', False),
     ('manager', 'Kiberdrošības pārvaldnieks ārpakalpojumā', 'Ietilpst Analytica stundās; šim pakalpojumam vajag vismaz {mh} h mēnesī', False),
+   ]),
+   extra=('Papildu pakalpojumi gadā', [
+    ('audit', 'Ikgadējs iekšējais audits ārpakalpojumā', 'Ar Wingman {aw} gadā, jo pierādījumi jau ir platformā; bez Wingman {ao} gadā', False),
+    ('training', 'Darbinieku apmācības', 'Interaktīva tiešsaistes platforma, {tr} gadā neatkarīgi no darbinieku skaita', False),
    ]),
    hours=('Analytica pakalpojumi', 'Speciālistu stundas mēnesī: pašvērtējuma ziņojums, risku pārvērtēšanas uzraudzība, konsultācijas un atbalsts. Sākumam parasti pietiek ar 4 stundām.', 'h mēnesī'),
    sum_h2='Jūsu komplekts',
@@ -177,9 +179,11 @@ MK = {
    comp=('Parts of the package', [
     ('wingman', 'Wingman GRC platform', 'Requirements register, risks, plans, tasks and evidence in one place', True),
     ('friendlyflare', 'FriendlyFlare scanning', 'Continuous discovery and scanning of the external attack surface', True),
-    ('audit', 'Internal audit once a year', 'With Wingman the audit costs less, because the evidence is already in the platform', True),
-    ('training', 'Staff training', 'An interactive online platform; the price does not depend on the number of employees', False),
     ('manager', 'Cybersecurity manager as a service', 'Included in the Analytica hours; this service needs at least {mh} h per month', False),
+   ]),
+   extra=('Extra services per year', [
+    ('audit', 'Yearly internal audit as a service', 'With Wingman {aw} per year, because the evidence is already in the platform; without Wingman {ao} per year', False),
+    ('training', 'Staff training', 'An interactive online platform, {tr} per year whatever the number of employees', False),
    ]),
    hours=('Analytica services', 'Specialist hours per month: self-assessment report, supervision of risk reassessment, advice and support. Four hours is usually enough to start.', 'h per month'),
    sum_h2='Your package',

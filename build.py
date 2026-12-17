@@ -255,15 +255,20 @@ def mk_body(page, lang, preview=False):
         comp = f'<fieldset><legend>{c["comp"][0]}</legend><div class="checks">' + ''.join(f'<label class="check"><input type="checkbox" name="{n}" value="yes"{" checked" if on else ""}><span><strong>{l}</strong><span class="hint">{h.replace("{mh}", str(PRICING["manager_hours"]))}</span></span></label>' for n, l, h, on in c['comp'][1]) + '</div></fieldset>'
         hr = PRICING['hours']
         hours = f'<fieldset><legend>{c["hours"][0]}</legend><div class="slider"><input type="range" name="hours" min="{hr["min"]}" max="{hr["max"]}" step="1" value="{hr["default"]}" aria-label="{c["hours"][0]}"><output class="hours-out">{hr["default"]} {c["hours"][2]}</output></div><p class="hint">{c["hours"][1]}</p></fieldset>'
-        pt = c['pentest']; pentest = ''
+        pt = c['pentest']
+        def eur(n): return f'{n:,.0f}'.replace(',', '\u00a0') + '\u00a0EUR'
+        ay = PRICING['audit_yearly']
+        fill = lambda h: h.replace('{aw}', eur(ay['with_wingman'])).replace('{ao}', eur(ay['without_wingman'])).replace('{tr}', eur(PRICING['training_yearly']))
+        extra_checks = ''.join(f'<label class="check"><input type="checkbox" name="{n}" value="yes"{" checked" if on else ""}><span><strong>{l}</strong><span class="hint">{fill(h)}</span></span></label>' for n, l, h, on in c['extra'][1])
+        pentest = f'<fieldset><legend>{c["extra"][0]}</legend><div class="checks">{extra_checks}</div></fieldset>'
         if show_pt:
             X = PRICING['pentest']; pct = int(X['retest_share'] * 100)
             rows = ''.join((f'<label class="count"><span>{pt["items"][i["key"]]}</span><input type="number" name="pt_{i["key"]}" min="0" max="50" step="1" value="{i["default"]}" inputmode="numeric"></label>' if i['count'] else f'<label class="count"><span>{pt["items"][i["key"]]}</span><input type="checkbox" name="pt_{i["key"]}" value="yes"></label>') for i in X['items'])
             mrows = ''.join(f'<tr><td>{pt["items"][i["key"]]}</td><td>{i["credits"]}' + (f' {pt["m_each"]}' if i['count'] else '') + '</td></tr>' for i in X['items'])
             price_txt = (f'{X["credit_price"]:.2f}'.replace('.', ',' if lang == 'lv' else '.')) + ' EUR'
             badge = '' if X['published'] else f'<span class="sample">{pt["sample"]}</span>'
-            pentest = f'''<fieldset><legend>{pt['legend']}</legend>
-              <div class="checks"><label class="check"><input type="checkbox" name="pentest" value="yes"><span><strong>{pt['enable']}</strong><span class="hint">{pt['enable_hint']}</span></span></label></div>
+            pentest = f'''<fieldset><legend>{c['extra'][0]}</legend>
+              <div class="checks">{extra_checks}<label class="check"><input type="checkbox" name="pentest" value="yes"><span><strong>{pt['enable']}</strong><span class="hint">{pt['enable_hint']}</span></span></label></div>
               <div class="pt-scope" hidden>
                 {badge}
                 <p class="pt-h">{pt['scope']}</p>
@@ -278,7 +283,7 @@ def mk_body(page, lang, preview=False):
               </div>
             </fieldset>'''
         L = c['lines']
-        fallback = ''.join(f'<li><strong>{L[k][0]}</strong></li>' for k in ('wingman', 'friendlyflare', 'hours', 'self', 'risk', 'audit'))
+        fallback = ''.join(f'<li><strong>{L[k][0]}</strong></li>' for k in ('wingman', 'friendlyflare', 'hours', 'self', 'risk'))
         main = f'''  <section class="page-hero">
     <div class="wrap">
       <h1>{c['h1']}</h1>
